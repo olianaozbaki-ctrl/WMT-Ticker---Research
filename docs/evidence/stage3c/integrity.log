@@ -1,0 +1,3 @@
+148 reference files match Stage 1 SHA-256 hashes.
+9 baseline and source evidence files match the Stage 3B commit.
+Stage 3B and 3C Walmart cold runs match after excluding run timestamps and protected file hash lines.

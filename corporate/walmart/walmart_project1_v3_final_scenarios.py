@@ -8,8 +8,12 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any, Dict, List
 
-import project1_fcff_v3 as dcf
-import walmart_project1_proforma_v3 as proforma
+if __package__:
+    from . import project1_fcff_v3 as dcf
+    from . import walmart_project1_proforma_v3 as proforma
+else:
+    import project1_fcff_v3 as dcf
+    import walmart_project1_proforma_v3 as proforma
 
 
 SCENARIOS: Dict[str, Dict[str, Any]] = {

@@ -10,8 +10,12 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any, Dict, List
 
-import project1_fcff_v2 as v2
-import walmart_project1_proforma_v3 as source
+if __package__:
+    from . import project1_fcff_v2 as v2
+    from . import walmart_project1_proforma_v3 as source
+else:
+    import project1_fcff_v2 as v2
+    import walmart_project1_proforma_v3 as source
 
 
 WACC = 0.0700

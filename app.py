@@ -6,8 +6,9 @@ import altair as alt
 import streamlit as st
 
 from project2_engine.config import load_mandate
+from project2_engine.integrated import export_review, run_integrated_application
 from project2_engine.labels import cpi_objective_label
-from project2_engine.phase2 import TICKERS, run_phase2
+from project2_engine.phase2 import TICKERS
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -17,8 +18,8 @@ def pct(value: float) -> str:
     return f"{value:.2%}"
 
 
-def analysis() -> dict:
-    return run_phase2(PROJECT_ROOT)
+def analysis() -> tuple[dict, dict]:
+    return run_integrated_application(PROJECT_ROOT)
 
 
 def portfolio_label(name: str) -> str:
@@ -46,9 +47,81 @@ def percent_or_dash(value: float | None) -> str:
     return "—" if value is None else f"{value:.2%}"
 
 
+def render_integrated_review(review: dict) -> None:
+    st.header("Walmart look-through risk review")
+    st.write(f"**Financial recommendation:** {review['financial_recommendation']}")
+    st.write(f"**System-use recommendation:** {review['system_use_recommendation']}")
+    st.write(f"**Risk-review status:** {review['risk_review_status']}. {review['risk_review_rationale']}")
+    st.caption(review["financial_rationale"])
+    if review["evidence_issues"]:
+        st.error(" · ".join(review["evidence_issues"]))
+    assumptions = review["assumptions"]
+    if assumptions:
+        st.caption(
+            f"Provisional assumptions · cutoff {assumptions['decision_cutoff']} end of day Eastern · "
+            f"broad equity shock {assumptions['broad_equity_shock']:.0%} · "
+            f"paper-review loss trigger {assumptions['paper_review_trigger']:.0%} · "
+            f"maximum holdings age {assumptions['max_holdings_age_days']} days"
+        )
+    corporate = review["corporate"]
+    if corporate:
+        st.write(
+            f"**Walmart conditional DCF** · historical WACC {corporate['historical_wacc']:.2%} · "
+            f"proposed WACC {corporate['proposed_wacc']:.4%} pending approval · "
+            f"terminal growth {corporate['terminal_growth']:.2%}"
+        )
+        st.dataframe([
+            {
+                "Scenario": name.title(),
+                "Historical WACC (USD/basic share)": f"${case['historical_per_share']:.2f}",
+                "Proposed WACC sensitivity (USD/basic share)": f"${case['proposed_wacc_per_share']:.2f}",
+                "Modeled controls passed": case["model_financing_feasible"],
+            }
+            for name, case in corporate["scenarios"].items()
+        ], hide_index=True, use_container_width=True)
+        st.write(f"Hypothetical Walmart repricing from the historical WACC cases: **{review['walmart_repricing']:.4%}**")
+        vintages = corporate["proposed_wacc_unknown_release_vintages"]
+        if vintages:
+            st.caption("Proposed sensitivity vintage gaps: " + ", ".join(vintages))
+    holding = review["holdings"]
+    if holding:
+        st.markdown(
+            f"**Walmart in VT:** {holding['calculated_weight']['value']:.6%} of fund net assets · "
+            f"${holding['holding_market_value']['value']:,} thousand holding value / "
+            f"${holding['fund_net_assets']['value']:,} thousand fund net assets · "
+            f"observed {holding['observation_date']} ({review['holdings_age_days']} days old) · "
+            f"public {holding['public_availability_date']} · retrieved {holding['retrieval_date']} UTC "
+            f"· [SEC holdings schedule]({holding['source_url']})"
+        )
+    if review["portfolios"]:
+        st.caption(f"Scenario dollar impacts use the ${review['portfolio_case_value_usd']:,.0f} case portfolio.")
+        st.dataframe([
+            {
+                "Portfolio": portfolio_label(row["name"]),
+                "Allocation": format_weights(row["weights"]),
+                "Walmart exposure": percent_or_dash(row.get("walmart_exposure")),
+                "Isolated Walmart (bp)": round(row["isolated_walmart_return"] * 10000, 2)
+                if "isolated_walmart_return" in row else None,
+                "Isolated Walmart loss (USD)": row.get("isolated_walmart_loss_usd"),
+                "Broad equity stress": percent_or_dash(row.get("broad_equity_return")),
+                "Incremental Walmart loss in combined case (USD)": row.get("incremental_walmart_loss_usd"),
+                "Combined stress": percent_or_dash(row.get("combined_return")),
+                "Combined loss (USD)": row.get("combined_loss_usd"),
+            }
+            for row in review["portfolios"]
+        ], hide_index=True, use_container_width=True)
+    with st.expander("Integrated review limitations"):
+        for note in review["limitations"]:
+            st.write(f"- {note}")
+    st.download_button(
+        "Download integrated review JSON", data=export_review(review),
+        file_name="integrated_review.json", mime="application/json",
+    )
+
+
 def main() -> None:
     st.set_page_config(page_title="Meridian Foundation — Investment Review", layout="wide")
-    result = analysis()
+    result, integrated_review = analysis()
     st.title("Meridian Foundation Investment Management Application")
     st.caption(
         "OpenAI Codex assisted with architecture, implementation, tests, and documentation. "
@@ -85,10 +158,11 @@ def main() -> None:
         "mandate compliance; actual holdings, position-sized liquidity evidence, issuer exposure, "
         "and observed transaction costs remain unavailable."
     )
+    render_integrated_review(integrated_review)
     output_path = PROJECT_ROOT / "outputs" / "phase2_results.md"
     if output_path.exists():
         st.download_button(
-            "Download generated portfolio results",
+            "Download archived Meridian portfolio results",
             data=output_path.read_text(encoding="utf-8"),
             file_name="phase2_results.md",
             mime="text/markdown",
@@ -335,7 +409,7 @@ def main() -> None:
     decision_output_path = PROJECT_ROOT / "outputs" / "phase4a_decision_support.md"
     if decision_output_path.exists():
         st.download_button(
-            "Download investment decision-support report",
+            "Download archived Meridian decision-support report",
             data=decision_output_path.read_text(encoding="utf-8"),
             file_name="phase4a_decision_support.md",
             mime="text/markdown",

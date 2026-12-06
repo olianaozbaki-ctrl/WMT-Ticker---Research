@@ -19,8 +19,10 @@ class StreamlitAppTests(unittest.TestCase):
         )
         self.assertGreaterEqual(len(app.dataframe), 4)
         downloads = app.get("download_button")
-        self.assertEqual(len(downloads), 2)
+        self.assertEqual(len(downloads), 3)
         self.assertTrue(all(button.proto.url for button in downloads))
+        self.assertEqual(downloads[0].proto.label, "Download integrated review JSON")
+        self.assertTrue(any("REVIEW_REQUIRED" in item.value for item in app.markdown))
 
         # The widget's stored values remain engine IDs; its visible labels use
         # the concise committee-facing format_func strings.

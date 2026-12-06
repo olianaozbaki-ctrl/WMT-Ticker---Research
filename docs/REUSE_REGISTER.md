@@ -76,3 +76,16 @@ The committed Stage 1 package list redacts one local home-directory path from a 
 | `corporate/walmart/tests/test_evidence.py` | New known-answer tests and invalid-input cases | Validates the corporate configuration and historical holdings independently of both original engines. |
 
 The 55 files copied in Stage 3A remain byte-identical to their original sources. Validation outputs and regression evidence are in `docs/evidence/stage3b/`.
+
+## Stage 3C integration
+
+| Capstone path | Origin | Stage 3C treatment |
+|---|---|---|
+| `corporate/walmart/scenario_input.py` | New adapter using original Walmart V3 scenario and FCFF functions and Stage 3B corporate evidence | Passes dated USD-per-basic-share cases and modeled controls to Meridian. Calculates the proposed WACC as a separate discount-only sensitivity with the historical terminal growth. |
+| `corporate/walmart/project1_fcff_v2.py`, `project1_fcff_v3.py`, `walmart_project1_v3_final_scenarios.py` | Stage 3A copies from `Reference/Project 1/` | Added package-aware imports and retained direct script imports for the archived cold run. Financial formulas and assumptions are preserved. |
+| `src/project2_engine/stress.py`, `decision_support.py` | Stage 3A copies from `Reference/Project 2/src/project2_engine/` | Added the joint equity stress calculation and independent, provisional paper-review disposition. Existing portfolio stress and mandate functions are preserved. |
+| `src/project2_engine/integrated.py`, `config/integrated_risk.json` | New integration and Stage 2 design settings | Supply the dated review, configurable provisional shock/trigger/age limit, validation, and shared JSON export. |
+| `app.py`, `tests/test_app.py` | Stage 3A copies from `Reference/Project 2/` | Display/export the integrated result and update AppTest for the new download and review status. |
+| `tests/test_integrated_review.py`, `scripts/generate_integrated_review.py` | New independent checks and exporter | Exercise attribution and cross-component failures, and write the same JSON as the app. |
+
+The optimizer, four-ETF mandate, Stage 3B historical holdings and original reference files have been preserved. Future work includes GenAI and a separate student-authored locked prediction.

@@ -1,0 +1,7 @@
+{
+  "decision_cutoff": "2026-10-05",
+  "broad_equity_shock": -0.25,
+  "paper_review_trigger": -0.10,
+  "max_holdings_age_days": 90,
+  "approval_status": "provisional_unapproved"
+}

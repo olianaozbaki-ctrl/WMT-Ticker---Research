@@ -315,3 +315,27 @@ def render_decision_markdown(report: dict[str, Any]) -> str:
     lines.extend(f"- {item}" for item in report["committee_decisions_requested"])
     lines.append("")
     return "\n".join(lines)
+
+
+def integrated_review_decision(issues, modeled_portfolio, trigger, standalone_disposition):
+    """Apply a provisional paper-review trigger without authorizing deployment."""
+    if issues or modeled_portfolio is None:
+        status = "BLOCKED_EVIDENCE"
+        rationale = "The dependent integrated review cannot clear until its missing or invalid evidence is resolved."
+    elif modeled_portfolio["combined_return"] <= trigger:
+        status = "REVIEW_REQUIRED"
+        rationale = "The modeled portfolio meets or exceeds the provisional paper-review loss trigger."
+    else:
+        status = "WITHIN_PROVISIONAL_TRIGGER"
+        rationale = "The modeled portfolio is within the paper-review trigger under this scenario."
+    return {
+        "risk_review_status": status,
+        "risk_review_rationale": rationale,
+        "standalone_meridian_disposition": standalone_disposition,
+        "financial_recommendation": "HOLD funded deployment",
+        "system_use_recommendation": "REVISE before decision-use approval",
+        "financial_rationale": (
+            "The exercise supports paper review only. Actual starting holdings, execution costs, "
+            "liquidity, and mandate interpretations are still unresolved."
+        ),
+    }

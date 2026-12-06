@@ -115,3 +115,27 @@ def _estimates_from_returns(returns: dict[str, tuple[float, ...]]) -> tuple[dict
         for b in returns:
             cov[a][b]=sum((x-means[a])*(y-means[b]) for x,y in zip(returns[a],returns[b]))/(sample_size-1)*12
     return {k:v*12 for k,v in means.items()},cov
+
+
+def equity_stress_contributions(vt_weight, broad_shock, holding_weight, walmart_shock, portfolio_usd):
+    """Attribute an instantaneous VT shock with a compounded Walmart overlay.
+
+    The broad shock hits the whole VT sleeve once. The issuer shock then hits
+    only the Walmart slice of VT's post-broad-shock value.
+    """
+    exposure = vt_weight * holding_weight
+    isolated = exposure * walmart_shock
+    broad = vt_weight * broad_shock
+    overlay = (1 + broad_shock) * isolated
+    combined = broad + overlay
+    return {
+        "walmart_exposure": exposure,
+        "walmart_exposure_usd": exposure * portfolio_usd,
+        "isolated_walmart_return": isolated,
+        "isolated_walmart_loss_usd": -isolated * portfolio_usd,
+        "broad_equity_return": broad,
+        "incremental_walmart_return": overlay,
+        "incremental_walmart_loss_usd": -overlay * portfolio_usd,
+        "combined_return": combined,
+        "combined_loss_usd": -combined * portfolio_usd,
+    }

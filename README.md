@@ -4,11 +4,11 @@
 
 **Educational use only. This project does not provide investment advice.**
 
-The system is designed for the Meridian Foundation CIO and investment committee. It will evaluate whether to advance a four-ETF investment process and whether the analysis system is suitable for committee use. The portfolio universe is BIL, IEF, LQD and VT. The proposed integration uses Walmart V3 downside valuation and dated Vanguard holdings to attribute Walmart exposure within a broader equity stress. The frozen Meridian baseline recommends **HOLD funded deployment**. That result remains conditional on the archived inputs and the unresolved mandate evidence.
+The system supports the Meridian Foundation CIO and investment committee in reviewing a four-ETF investment process and the system's readiness for committee use. The portfolio universe is BIL, IEF, LQD and VT. The integrated review uses Walmart V3 downside valuation and historical Vanguard holdings to attribute Walmart exposure within a broader equity stress. The model recommends **HOLD funded deployment** and **REVISE before decision-use approval**.
 
 ## Current status
 
-Stage 3B provides the independent Meridian Streamlit application, the archived Walmart scenario tools, and a standalone Walmart evidence diagnostic. October 5, 2026, end of day Eastern Time is the **proposed retrospective decision cutoff**. Meridian uses that date with 59 monthly returns through September 30. Walmart preserves the historical 7.00% WACC and 2.50% terminal growth. The new evidence layer calculates an unapproved WACC diagnostic and validates the July 31 Vanguard holding filed September 28. See the [Stage 3B report](CAPSTONE_STAGE3B_REPORT.md) for evidence and decisions pending approval. The joint stress, Purdue GenAI feature, and committee thresholds remain pending.
+Stage 3C adds an integrated paper review to the Meridian Streamlit app. October 5, 2026, end of day Eastern Time is the **provisional retrospective cutoff**. The frozen optimizer uses 59 monthly returns through September 30. The review uses the July 31 Vanguard snapshot filed September 28 and the historical 7.00% Walmart WACC with 2.50% terminal growth. The 8.1675% WACC proposal appears separately as an unapproved valuation sensitivity. The −25% broad equity shock, −10% paper-review trigger, and 90-day holdings-age limit are provisional settings in `config/integrated_risk.json`. Purdue GenAI and the new student-led locked experiment remain pending. See the [Stage 3C report](CAPSTONE_STAGE3C_REPORT.md).
 
 ## Start the Meridian baseline
 
@@ -22,7 +22,13 @@ PYTHONPATH=src python -B -m unittest discover -s tests -p 'test*.py' -v
 PYTHONPATH=src python -B -m streamlit run app.py --server.fileWatcherType poll
 ```
 
-Open the local address printed by Streamlit. The app calculates from the frozen `config/` and `data/` inputs. Its report downloads use the saved baseline files under `outputs/`. The optional `PYTHONPATH=src python -B scripts/generate_phase2_results.py` command rewrites those four saved reports. Use a disposable copy when comparing regenerated reports with the archived baseline. No historical data refresh is needed. See the [Stage 3A report](CAPSTONE_STAGE3_REPORT.md) for the environment used to run tests and the outstanding clean-install and live-launch checks.
+Open the local address printed by Streamlit. The integrated JSON download and the display use the same live result. The two archived Meridian downloads are labeled separately. To regenerate the integrated export from the repository root:
+
+```sh
+PYTHONPATH=src python -B -m scripts.generate_integrated_review --output /tmp/integrated_review.json
+```
+
+The [saved integrated review](outputs/integrated_review.json) records the default run. The optional `PYTHONPATH=src python -B scripts/generate_phase2_results.py` command rewrites the four standalone Meridian reports. Use a disposable copy when comparing those reports with the archived baseline. No historical data refresh is needed. A clean dependency install and browser launch remain open in the managed test environment.
 
 ## Run the Walmart baseline
 
@@ -46,10 +52,10 @@ python3.12 -B -m unittest discover -s corporate/walmart/tests -p 'test*.py' -v
 
 | Path | Contents |
 |---|---|
-| `app.py`, `src/project2_engine/` | Meridian Streamlit UI, portfolio engine, and evidence gates |
-| `config/`, `data/`, `outputs/` | Frozen mandate, point-in-time and legacy regression data, raw provenance, and baseline outputs |
-| `tests/`, `scripts/` | Existing regression suite, report generator and explicit data-refresh utility |
-| `corporate/walmart/` | Walmart V3 valuation and its V2 dependencies, diagnostics and regression harness |
+| `app.py`, `src/project2_engine/` | Streamlit UI, frozen Meridian engine, and integrated stress and decision evidence gates |
+| `config/`, `data/`, `outputs/` | Mandate, provisional stress settings, historical evidence, and baseline and integrated outputs |
+| `tests/`, `scripts/` | Legacy and integrated tests, report generators, and explicit data-refresh utility |
+| `corporate/walmart/` | Walmart V3 and V2 dependencies, dated scenario adapter, diagnostics and regression harness |
 | `docs/` | [Reuse register](docs/REUSE_REGISTER.md), [initial audit](docs/CAPSTONE_INITIAL_AUDIT.md), [baseline report](docs/CAPSTONE_BASELINE_REPORT.md), [financial design](docs/CAPSTONE_FINANCIAL_DESIGN.md), and execution evidence |
 
 The managed workspace denied creation of the conventional `.git` path. The local repository metadata for this working tree is in ignored `.capstone-git/`. Use this form from the workspace root to inspect it:

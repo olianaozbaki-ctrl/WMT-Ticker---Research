@@ -6,7 +6,10 @@ project1_fcff.py provisionally. Results are diagnostic, not final fair value.
 from copy import deepcopy
 from typing import Dict, List
 
-import walmart_project1_proforma_v2 as source
+if __package__:
+    from . import walmart_project1_proforma_v2 as source
+else:
+    import walmart_project1_proforma_v2 as source
 
 
 WACC = 0.07
