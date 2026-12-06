@@ -1,0 +1,130 @@
+{
+  "decision_cutoff": "2026-10-05",
+  "decision_cutoff_convention": "End of day America/New_York. Retrospective information boundary; legacy V3 DCF is an illustrative full-fiscal-year diagnostic.",
+  "sources": {
+    "walmart_10k": {
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "observation_date": "2026-01-31",
+      "public_availability_date": "2026-03-13"
+    },
+    "walmart_july_10q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm",
+      "observation_date": "2026-07-31",
+      "public_availability_date": "2026-08-28"
+    },
+    "walmart_share_count": {
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm",
+      "observation_date": "2026-08-26",
+      "public_availability_date": "2026-08-28"
+    },
+    "walmart_note_terms": {
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312526183374/d145944dfwp.htm",
+      "observation_date": "2026-04-27",
+      "public_availability_date": "2026-04-28"
+    },
+    "kroll_erp": {
+      "url": "https://edge.sitecorecloud.io/krollllc17bf0-kroll6fee-proda464-0e9b/media/cost-of-capital/kroll-cost-of-capital-recommendations-updated-to-use-spot-risk-free-rates-september-2026.pdf",
+      "observation_date": "2026-09-02",
+      "public_availability_date": "2026-09-10"
+    },
+    "h15_dgs20": {
+      "url": "https://fred.stlouisfed.org/data/DGS20",
+      "observation_date": "2026-10-02",
+      "public_availability_date": null,
+      "limitation": "Current official history verifies the observation. No October 5-vintage 20-year release was independently captured."
+    },
+    "h15_dgs10": {
+      "url": "https://fred.stlouisfed.org/data/DGS10",
+      "observation_date": "2026-10-02",
+      "public_availability_date": "2026-10-05",
+      "limitation": "Current official history verifies the value. Availability is from the inherited Meridian point-in-time record, not a newly captured vintage."
+    },
+    "wmt_oct5_close": {
+      "url": "https://uk.finance.yahoo.com/quote/WMT/history/",
+      "observation_date": "2026-10-05",
+      "public_availability_date": null,
+      "limitation": "Secondary historical close. Same-session publication is plausible, but no contemporaneous vendor vintage or exchange capture was retained."
+    }
+  },
+  "verified_source_data": {
+    "treasury_20y": {"value": 5.67, "unit": "percent", "source": "h15_dgs20", "treasury_years": 20},
+    "treasury_10y": {"value": 5.28, "unit": "percent", "source": "h15_dgs10", "treasury_years": 10},
+    "published_erp": {"value": 5.0, "unit": "percent", "source": "kroll_erp", "paired_treasury_years": 20},
+    "note_2036_issue_ytm": {"value": 4.758, "unit": "percent", "source": "walmart_note_terms"},
+    "note_2036_issue_spread": {"value": 43, "unit": "basis_points", "source": "walmart_note_terms"},
+    "fy2026_reported_effective_tax": {"value": 24.4, "unit": "percent", "source": "walmart_10k"},
+    "cash_reported": {"value": 11529, "unit": "USD_millions", "source": "walmart_july_10q"},
+    "short_term_borrowings_carrying_approx_fair_value": {"value": 10479, "unit": "USD_millions", "source": "walmart_july_10q"},
+    "long_term_debt_carrying_including_current": {"value": 39932, "unit": "USD_millions", "source": "walmart_july_10q"},
+    "long_term_debt_fair_value_including_current": {"value": 37267, "unit": "USD_millions", "source": "walmart_july_10q"},
+    "finance_lease_current": {"value": 880, "unit": "USD_millions", "source": "walmart_july_10q"},
+    "finance_lease_noncurrent": {"value": 5952, "unit": "USD_millions", "source": "walmart_july_10q"},
+    "noncontrolling_interest_book": {"value": 6268, "unit": "USD_millions", "source": "walmart_july_10q"},
+    "redeemable_noncontrolling_interest_book": {"value": 293, "unit": "USD_millions", "source": "walmart_july_10q"},
+    "certain_investments_marked_fair_value": {"value": 4867, "unit": "USD_millions", "source": "walmart_july_10q"},
+    "basic_spot_shares": {"value": 7933746241, "unit": "shares", "source": "walmart_share_count"},
+    "fy2026_weighted_average_diluted_shares": {"value": 8022, "unit": "millions_of_shares", "source": "walmart_10k"},
+    "fy2026_net_sales": {"value": 706413, "unit": "USD_millions", "source": "walmart_10k"},
+    "fy2026_membership_and_other_income": {"value": 6750, "unit": "USD_millions", "source": "walmart_10k"},
+    "fy2026_cost_of_sales": {"value": 535395, "unit": "USD_millions", "source": "walmart_10k"},
+    "fy2026_inventory": {"value": 58851, "unit": "USD_millions", "source": "walmart_10k"},
+    "fy2026_accounts_payable": {"value": 63061, "unit": "USD_millions", "source": "walmart_10k"},
+    "fy2026_receivables": {"value": 11172, "unit": "USD_millions", "source": "walmart_10k"},
+    "july_inventory": {"value": 61600, "unit": "USD_millions", "source": "walmart_july_10q"},
+    "july_accounts_payable": {"value": 64318, "unit": "USD_millions", "source": "walmart_july_10q"},
+    "july_receivables": {"value": 11075, "unit": "USD_millions", "source": "walmart_july_10q"},
+    "july_supplier_finance_obligations": {"value": 6400, "unit": "USD_millions", "source": "walmart_july_10q"},
+    "january_supplier_finance_obligations": {"value": 6000, "unit": "USD_millions", "source": "walmart_july_10q", "observation_date_override": "2026-01-31"},
+    "july_tariff_refunds_approx": {"value": 2900, "unit": "USD_millions", "source": "walmart_july_10q"}
+  },
+  "historical_model_assumptions": {
+    "v3_wacc": {"value": 0.07, "unit": "decimal_rate"},
+    "v3_terminal_growth": {"value": 0.025, "unit": "decimal_rate"},
+    "illustrative_wacc_components": {
+      "risk_free_rate": {"value": 0.041, "unit": "decimal_rate"},
+      "equity_risk_premium": {"value": 0.05, "unit": "decimal_rate"},
+      "equity_beta": {"value": 0.55, "unit": "ratio"},
+      "pretax_debt_cost": {"value": 0.045, "unit": "decimal_rate"},
+      "interest_tax_rate": {"value": 0.245, "unit": "decimal_rate"},
+      "equity_weight": {"value": 0.95, "unit": "decimal_weight"},
+      "debt_weight": {"value": 0.05, "unit": "decimal_weight"}
+    },
+    "v3_bridge_conventions": {
+      "cash": "All reported July cash added. Excess-cash status unverified.",
+      "debt": "July short-term borrowing carrying value plus long-term debt estimated fair value, with finance leases deducted separately.",
+      "nci_and_nonoperating_investments": "Zero model placeholders; fair values unresolved.",
+      "shares": "August 26 basic spot shares; no date-specific dilution adjustment."
+    },
+    "v3_financing_usd_millions": {"minimum_cash": 8000, "revolver_limit": 15000, "buybacks": 0},
+    "v3_financing_rate_assumptions": {"debt": 0.045, "finance_lease": 0.057, "revolver": 0.05, "unit": "decimal_rate"},
+    "v3_working_capital": "Negative opening operating working capital; inventory and payable days use FY2026 cost of sales and receivables and modeled operating accruals scale with revenue.",
+    "v3_timing": "FY2027–FY2031 are discounted as five full fiscal-year flows. September 23 quote remains the legacy reverse-DCF target."
+  },
+  "proposed_revised_assumptions": {
+    "approval_status": "pending_student_approval",
+    "wacc": {
+      "risk_free_source_data": "treasury_20y",
+      "erp_source_data": "published_erp",
+      "debt_treasury_source_data": "treasury_10y",
+      "debt_spread_source_data": "note_2036_issue_spread",
+      "equity_beta": {"value": 0.55, "unit": "ratio", "basis": "Provisional carry-forward pending reproducible cutoff-date regression."},
+      "interest_tax_rate": {"value": 0.245, "unit": "decimal_rate", "basis": "Illustrative marginal interest-shield proxy; the reported effective tax rate does not establish this choice."},
+      "common_share_close": {"value": 105.07, "unit": "USD_per_share", "source": "wmt_oct5_close", "basis": "Secondary-market close and illustrative equity-weight input."},
+      "capital_structure": "Use quoted common equity via latest eligible basic shares and July debt fair-value proxy including finance leases. The 2036 spread is held constant as a marginal debt-cost proxy, including for the lease component; the perimeter and proxy require approval."
+    },
+    "terminal_growth_sensitivity": {"values": [0.015, 0.025, 0.03], "unit": "decimal_rate", "basis": "Sensitivity grid; approve a mature growth and reinvestment path before selecting a rate."},
+    "working_capital": "Test normalized inventory and payable days, seasonal comparability and financing-like supplier payables before relying on the upside cash release.",
+    "scenario_feasibility": "Require passed statement and DCF controls. Treat modeled revolver capacity and minimum cash as assumptions pending financing verification."
+  },
+  "unresolved_inputs": {
+    "risk_free_and_quote_vintages": "Capture the October 5 information vintage for DGS20 and an exchange-grade close.",
+    "beta": "Approve adjusted-return regression benchmark, observation frequency and window, and freeze input series.",
+    "debt_cost": "Confirm secondary-market yields or approve the constant issuance-spread approximation and the lease treatment.",
+    "interest_tax_rate": "Support a marginal rate for the debt shield and separately approve the operating cash tax rate.",
+    "fair_value_timing": "Split FY2027 into actual elapsed and forecast remaining cash flows, date discount periods explicitly, and roll forward bridge inputs.",
+    "cash_debt_and_shares": "Establish excess cash, applicable debt and lease market values, and date-aligned spot dilution.",
+    "nci_and_nonoperating_investments": "Establish NCI value and consolidation perimeter, and identify eliminations and add-backs for assets and related income.",
+    "working_capital_and_financing": "Resolve supplier-finance classification, cash uses, liquidity floor, true headroom and committed draw availability.",
+    "terminal_growth": "Approve mature reinvestment and incremental return assumptions and reconcile terminal FCFF."
+  }
+}

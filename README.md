@@ -8,7 +8,7 @@ The system is designed for the Meridian Foundation CIO and investment committee.
 
 ## Current status
 
-Stage 3A provides the independent Meridian Streamlit application and Walmart scenario tools. October 5, 2026, end of day Eastern Time is the **proposed retrospective decision cutoff**. Meridian uses that date with 59 monthly returns through September 30. The Walmart baseline preserves its original dated inputs and report conventions. The design specifies a July 31 Vanguard holdings snapshot published September 28 for future use. The joint stress, Purdue GenAI feature, and committee thresholds are pending design approval and implementation. All unapproved economic assumptions remain provisional.
+Stage 3B provides the independent Meridian Streamlit application, the archived Walmart scenario tools, and a standalone Walmart evidence diagnostic. October 5, 2026, end of day Eastern Time is the **proposed retrospective decision cutoff**. Meridian uses that date with 59 monthly returns through September 30. Walmart preserves the historical 7.00% WACC and 2.50% terminal growth. The new evidence layer calculates an unapproved WACC diagnostic and validates the July 31 Vanguard holding filed September 28. See the [Stage 3B report](CAPSTONE_STAGE3B_REPORT.md) for evidence and decisions pending approval. The joint stress, Purdue GenAI feature, and committee thresholds remain pending.
 
 ## Start the Meridian baseline
 
@@ -34,6 +34,13 @@ python3.12 -B walmart_project1_v3_final_scenarios.py
 ```
 
 The archived seven-command harness, `walmart_project1_cold_run.py`, writes its report into the component directory. Run it in a disposable copy for regression evidence. Its existing V2 growth regression belongs to Project 1. For the new capstone experiment, the student independently writes and commits the AI-off prediction before the experiment runs.
+
+From the repository root, validate the dated inputs and reproduce the proposed WACC diagnostic with the standard library:
+
+```sh
+python3.12 -B -m corporate.walmart.evidence
+python3.12 -B -m unittest discover -s corporate/walmart/tests -p 'test*.py' -v
+```
 
 ## Repository structure
 

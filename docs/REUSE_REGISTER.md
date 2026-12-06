@@ -65,3 +65,14 @@ The copied files below matched their sources byte-for-byte at setup. Original pa
 The audit, baseline report, financial design and Stage 1 execution evidence were relocated from the workspace root into `docs/`. Relative reference links in the design were adjusted for that location. The archived report and logs document the paths used when the baseline actually ran. The committed evidence includes the Stage 1 comparison, hash manifests, executed outputs, core runtime and test logs, and the scripts used to produce them. The remaining logs are local diagnostics.
 
 The committed Stage 1 package list redacts one local home-directory path from a pip cache warning. Package versions and execution results are preserved.
+
+## Stage 3B evidence added
+
+| Capstone path | Evidence or source | Purpose and reuse boundary |
+|---|---|---|
+| `config/corporate_finance.json` | Project 1 V3 conventions, Stage 2 design, and dated SEC, Federal Reserve and Kroll records | Separates observed facts, archival assumptions, the proposed WACC inputs and unresolved fields. The V3 engine still uses the copied baseline inputs. |
+| `data/holdings/vt_wmt_2026-07-31.json` | Vanguard SEC N-PORT accession `0000857489-26-000275` | Historical VT look-through input for future integration. Retains filing, retrieval and observation dates, values and weight. |
+| `corporate/walmart/evidence.py` | New standalone standard-library diagnostic | Checks evidence units, dates, rate constraints and holdings arithmetic. Reproduces the prior component WACC and computes a pending candidate with a dated proxy capital structure. |
+| `corporate/walmart/tests/test_evidence.py` | New known-answer tests and invalid-input cases | Validates the corporate configuration and historical holdings independently of both original engines. |
+
+The 55 files copied in Stage 3A remain byte-identical to their original sources. Validation outputs and regression evidence are in `docs/evidence/stage3b/`.
