@@ -6,6 +6,7 @@ import altair as alt
 import streamlit as st
 
 from project2_engine.config import load_mandate
+from project2_engine.evidence_review_ui import render_evidence_review
 from project2_engine.integrated import export_review, run_integrated_application
 from project2_engine.labels import cpi_objective_label
 from project2_engine.phase2 import TICKERS
@@ -159,6 +160,7 @@ def main() -> None:
         "and observed transaction costs remain unavailable."
     )
     render_integrated_review(integrated_review)
+    render_evidence_review(integrated_review, mandate)
     output_path = PROJECT_ROOT / "outputs" / "phase2_results.md"
     if output_path.exists():
         st.download_button(

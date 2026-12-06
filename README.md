@@ -1,6 +1,6 @@
 # Integrated Corporate Valuation and Portfolio Risk Analysis System
 
-**AI use.** OpenAI Codex assisted with repository setup, reuse documentation, and baseline validation. The student owns the analysis and financial decision.
+**AI use.** OpenAI Codex assisted with implementation, evidence documentation, and validation. The Purdue GenAI Studio review flags evidence concerns for analyst verification. The student owns the analysis and financial decision.
 
 **Educational use only. This project does not provide investment advice.**
 
@@ -8,7 +8,7 @@ The system supports the Meridian Foundation CIO and investment committee in revi
 
 ## Current status
 
-Stage 3C adds an integrated paper review to the Meridian Streamlit app. October 5, 2026, end of day Eastern Time is the **provisional retrospective cutoff**. The frozen optimizer uses 59 monthly returns through September 30. The review uses the July 31 Vanguard snapshot filed September 28 and the historical 7.00% Walmart WACC with 2.50% terminal growth. The 8.1675% WACC proposal appears separately as an unapproved valuation sensitivity. The −25% broad equity shock, −10% paper-review trigger, and 90-day holdings-age limit are provisional settings in `config/integrated_risk.json`. Purdue GenAI and the new student-led locked experiment remain pending. See the [Stage 3C report](CAPSTONE_STAGE3C_REPORT.md).
+Stage 4 adds a Purdue GenAI evidence review and an analyst disposition gate to the integrated paper review. October 5, 2026, end of day Eastern Time is the **provisional retrospective cutoff**. The frozen optimizer uses 59 monthly returns through September 30. The review uses the July 31 Vanguard snapshot filed September 28 and the historical 7.00% Walmart WACC with 2.50% terminal growth. The 8.1675% WACC proposal appears separately as an unapproved valuation sensitivity. The −25% broad equity shock, −10% paper-review trigger, and 90-day holdings-age limit are provisional settings in `config/integrated_risk.json`. Live AI verification and the new student-led locked experiment remain pending. See the [Stage 3C report](CAPSTONE_STAGE3C_REPORT.md) and [Stage 4 report](CAPSTONE_STAGE4_REPORT.md).
 
 ## Start the Meridian baseline
 
@@ -29,6 +29,19 @@ PYTHONPATH=src python -B -m scripts.generate_integrated_review --output /tmp/int
 ```
 
 The [saved integrated review](outputs/integrated_review.json) records the default run. The optional `PYTHONPATH=src python -B scripts/generate_phase2_results.py` command rewrites the four standalone Meridian reports. Use a disposable copy when comparing those reports with the archived baseline. No historical data refresh is needed. A clean dependency install and browser launch remain open in the managed test environment.
+
+## Purdue GenAI evidence review
+
+Create a key in GenAI Studio under **Settings → Account → API Keys**. Select an accessible API model ID and confirm the serving backend in Purdue's Hosted Models guide. Copy `.env.example` to a local ignored `.env` if one does not exist, then enter `GENAI_API_KEY`, `GENAI_MODEL`, and `GENAI_BACKEND` (`vllm` or `ollama`). Load the file in the shell before starting Streamlit:
+
+```sh
+set -a
+. ./.env
+set +a
+PYTHONPATH=src python -B -m streamlit run app.py --server.fileWatcherType poll
+```
+
+In the app, select **Request Purdue evidence review**. Review each finding against its cited evidence and record a disposition. If API access fails, use **Manual fallback and exact prompt** to run that prompt in Purdue GenAI Studio, then paste its unedited JSON response with the model ID and the fallback reason. Download the audit record after recording your validation. The app never calls Purdue on startup. Open material findings keep the evidence review blocked. The financial model and student recommendation are independent of AI output. [Purdue API guide](https://docs.rcac.purdue.edu/services/genai/api/) · [Validation and AI-use record](docs/validation-and-ai-use.md)
 
 ## Run the Walmart baseline
 

@@ -72,3 +72,6 @@ local_settings.py
 
 # Explicit local Git metadata directory
 /.capstone-git/
+
+# Analyst downloads are reviewed before promotion to submission evidence
+purdue_ai_review_record*.json

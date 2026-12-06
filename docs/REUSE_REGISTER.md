@@ -88,4 +88,14 @@ The 55 files copied in Stage 3A remain byte-identical to their original sources.
 | `app.py`, `tests/test_app.py` | Stage 3A copies from `Reference/Project 2/` | Display/export the integrated result and update AppTest for the new download and review status. |
 | `tests/test_integrated_review.py`, `scripts/generate_integrated_review.py` | New independent checks and exporter | Exercise attribution and cross-component failures, and write the same JSON as the app. |
 
-The optimizer, four-ETF mandate, Stage 3B historical holdings and original reference files have been preserved. Future work includes GenAI and a separate student-authored locked prediction.
+The optimizer, four-ETF mandate, Stage 3B historical holdings and original reference files have been preserved. The student-authored locked prediction remains pending.
+
+## Stage 4 Purdue evidence review
+
+| Capstone path | Origin and Stage 4 treatment |
+|---|---|
+| `src/project2_engine/evidence_review.py` | New Purdue API and manual-review workflow using the Stage 3C review, the Meridian case mandate, the historical SEC filing and the Stage 3B evidence gaps. Output is collected for analyst verification and evidence readiness. |
+| `src/project2_engine/evidence_review_ui.py`, `app.py` | New Streamlit review panel added to the existing integrated app. Displays cited evidence and collects explicit analyst dispositions. The deterministic review and exports remain available independently. |
+| `tests/test_evidence_review.py` | New schema, transport, workflow and in-process UI tests. Model responses and analyst notes are synthetic test fixtures. |
+| `.env.example`, `requirements.txt`, `pyproject.toml` | Blank Purdue credential settings and the HTTP client dependency. Actual credentials are supplied only through the process environment. |
+| `docs/validation-and-ai-use.md`, `CAPSTONE_STAGE4_REPORT.md` | Setup, validation procedure, evidence record format, and pending live verification and genuine correction case. |

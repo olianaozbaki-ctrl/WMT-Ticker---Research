@@ -6,3 +6,4 @@ docs/CAPSTONE_BASELINE_LOGS/*.log -text whitespace=-blank-at-eol,-blank-at-eof
 docs/evidence/stage3/*.log -text whitespace=-blank-at-eof
 docs/evidence/stage3b/*.log -text whitespace=-blank-at-eof
 docs/evidence/stage3c/*.log -text whitespace=-blank-at-eof
+docs/evidence/stage4/*.log -text whitespace=-blank-at-eof
