@@ -1,0 +1,20 @@
+--- archived
++++ reproduced
+@@ -1,7 +1,7 @@
+ {
+   "phase": 2,
+   "generated_by": "scripts/generate_phase2_results.py",
+-  "analysis_date": "2026-11-18",
++  "analysis_date": "2026-12-06",
+   "source_retrieval_date": "2026-11-17",
+   "source_retrieved_at_utc": "2026-11-17",
+   "data_processed_at_utc": "2026-11-17T21:17:12+00:00",
+@@ -2005,7 +2005,7 @@
+     "phase": "4A",
+     "generated_by": "scripts/generate_phase2_results.py",
+     "configured_objective_label": "CPI + 4%",
+-    "evaluation_date": "2026-11-18",
++    "evaluation_date": "2026-12-06",
+     "candidate_disposition_for_student_review": "HOLD",
+     "candidate_action": "HOLD funded deployment and do not authorize an allocation range yet; continue evidence collection and permit paper-only rehearsal if separately approved.",
+     "not_final_investment_judgment": true,

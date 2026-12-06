@@ -1,0 +1,6 @@
+# Preserve frozen input bytes, including the source CSV's CRLF endings.
+data/prices_monthly.csv -text whitespace=cr-at-eol
+
+# Keep recorded stdout and unified-diff context as emitted.
+docs/CAPSTONE_BASELINE_LOGS/*.log -text whitespace=-blank-at-eol,-blank-at-eof
+docs/evidence/stage3/*.log -text whitespace=-blank-at-eof
