@@ -1,76 +1,84 @@
-# Integrated Corporate Valuation and Portfolio Risk Analysis System
+# Walmart Valuation and Meridian Portfolio Risk
 
-**AI use.** OpenAI Codex assisted with implementation, evidence documentation, and validation. The Purdue GenAI Studio review flags evidence concerns for analyst verification. The student owns the analysis and financial decision.
+**AI use.** OpenAI Codex assisted with implementation, documentation and software validation, including drafting the committee memo and launch post. Purdue GenAI Studio supplied evidence-review findings. ChatGPT assisted with drafting analyst dispositions and the locked prediction, as disclosed in the validation record. The student owns the analysis and financial decision.
 
 **Educational use only. This project does not provide investment advice.**
 
-The system supports the Meridian Foundation CIO and investment committee in reviewing a four-ETF investment process and the system's readiness for committee use. The portfolio universe is BIL, IEF, LQD and VT. The integrated review uses Walmart V3 downside valuation and historical Vanguard holdings to attribute Walmart exposure within a broader equity stress. The model recommends **HOLD funded deployment** and **REVISE before decision-use approval**.
+The app helps the Meridian Foundation investment committee decide whether to fund its four-ETF process and whether to approve the analysis system for decision use. The baseline recommendations are **HOLD funded deployment** and **REVISE before decision-use approval**. The modeled portfolio is **48% BIL / 52% VT**, with **−13.0196%** combined stress and about **$19,603** of incremental Walmart loss in that scenario.
 
-## Current status
+Walmart's V3 downside valuation supplies a hypothetical issuer shock applied to the post-shock Walmart exposure inside VT. This makes Walmart relevant to loss attribution and evidence clearance. Meridian's optimizer determines the allocation independently, and the broad equity shock drives most of the illustrative loss.
 
-Stage 4 adds a Purdue GenAI evidence review and an analyst disposition gate to the integrated paper review. October 5, 2026, end of day Eastern Time is the **provisional retrospective cutoff**. The frozen optimizer uses 59 monthly returns through September 30. The review uses the July 31 Vanguard snapshot filed September 28 and the historical 7.00% Walmart WACC with 2.50% terminal growth. The 8.1675% WACC proposal appears separately as an unapproved valuation sensitivity. The −25% broad equity shock, −10% paper-review trigger, and 90-day holdings-age limit are provisional settings in `config/integrated_risk.json`. The December 7 local review validated a genuine Purdue manual fallback after rejected API responses. The new student-led locked experiment remains pending. See the [Stage 5A report](CAPSTONE_STAGE5A_REPORT.md). See the [Stage 3C report](CAPSTONE_STAGE3C_REPORT.md) and [Stage 4 report](CAPSTONE_STAGE4_REPORT.md).
+## Clean install and local launch
 
-## Start the Meridian baseline
-
-Use CPython 3.12. From the repository root:
+The Capstone lives in the [`Capstone Project/` folder on the review branch](https://github.com/olianaozbaki-ctrl/WMT-Ticker---Research/tree/capstone-import-review/Capstone%20Project), inside the course repository. Reviewers should use the final branch or commit identified in the submission manifest. These instructions use the current review branch. Run them in ordinary Terminal from a directory where you can create a fresh checkout. The Capstone working directory is the nested folder containing `app.py`, not the outer course repository.
 
 ```sh
+git clone --branch capstone-import-review https://github.com/olianaozbaki-ctrl/WMT-Ticker---Research.git fin439-capstone-review
+cd 'fin439-capstone-review/Capstone Project'
+python3.12 --version
 python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-PYTHONPATH=src python -B -m unittest discover -s tests -p 'test*.py' -v
-PYTHONPATH=src python -B -m streamlit run app.py --server.fileWatcherType poll
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
+PYTHONPATH=src .venv/bin/python -B -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.fileWatcherType poll
 ```
 
-Open the local address printed by Streamlit. The integrated JSON download and the display use the same live result. The two archived Meridian downloads are labeled separately. To regenerate the integrated export from the repository root:
+Open `http://127.0.0.1:8501`. Confirm the two recommendations, the model allocation, combined and incremental losses, and **REVIEW_REQUIRED** are visible in **Committee decision**. Then check these sections:
+
+- **Integrated stress:** Compare Walmart valuation bases, historical holding dates, combined and isolated losses, and limitations. Download the current integrated JSON and compare it with `outputs/integrated_review.json`.
+- **Meridian portfolio and mandate:** Review the portfolio, policy and evidence tables, charts, stress scenarios, and archived report downloads. Try the portfolio and scenario selectors.
+- **AI evidence review:** A fresh session awaits a validated review. It starts without credentials or a network request to Purdue. Use the saved genuine manual record to inspect the prior session and its dispositions.
+
+On December 7, 2026, the student reported a fresh dependency install in ordinary macOS Terminal with no broken requirements and a successful Chrome launch at `http://127.0.0.1:8503`. The committee dashboard, valuation basis and portfolio stress comparison rendered. The browser download was independently compared with the frozen baseline and matched byte-for-byte. These are the confirmed browser observations. The automated control tests are documented separately. PyArrow **20.0.0** remains pinned. [Stage 8A report](CAPSTONE_STAGE8A_REPORT.md) · [Validation index](docs/VALIDATION_INDEX.md)
+
+## Committee and submission documents
+
+- [Decision memo](docs/decision-memo.md) covers both recommendations, the conditions to change them and the committee action requested.
+- [Launch-post draft](docs/launch-post.md) explains the system, results and validation for a general finance audience.
+- [Draft submission manifest](project-submission-manifest.csv) maps the written records, executed output and AI component to the nested GitHub paths. Final publication, grader access, videos and transcripts are pending. [Stage 7 report](CAPSTONE_STAGE7_REPORT.md)
+
+## Executed outputs and evidence
+
+| Artifact | What it shows |
+|---|---|
+| [Integrated baseline JSON](outputs/integrated_review.json) | Default provisional case at the October 5, 2026 retrospective cutoff, including both decisions and the fund-holdings evidence. |
+| [Meridian baseline](outputs/phase2_results.md) and [decision support](outputs/phase4a_decision_support.md) | Frozen standalone optimization, mandate tests and sensitivities. Historical reports predate the integrated review. |
+| [Accepted Purdue manual record](docs/evidence/stage5a/live-2026-12-07/purdue-manual-validated.json) and [Stage 5A report](CAPSTONE_STAGE5A_REPORT.md) | Exact prompt, genuine accepted response, eight saved dispositions, and blocked evidence-review status. |
+| [Locked experiment](CAPSTONE_STAGE5B_REPORT.md) and [changed output](docs/evidence/stage5b/changed-review.json) | Completed December 7 run at −35% broad equity shock. Combined loss rose to approximately $18.217M and both recommendations stayed unchanged. See the [validation record](docs/validation-and-ai-use.md#locked-changed-input-record) for the published prediction, post-run results and student-reported waiver disclosure. |
+
+To reproduce the **unchanged baseline** in a scratch output, from the nested Capstone directory:
 
 ```sh
-PYTHONPATH=src python -B -m scripts.generate_integrated_review --output /tmp/integrated_review.json
+check_dir="$(mktemp -d)"
+PYTHONPATH=src .venv/bin/python -B -m scripts.generate_integrated_review --output "$check_dir/baseline.json"
+cmp "$check_dir/baseline.json" outputs/integrated_review.json
+shasum -a 256 "$check_dir/baseline.json" outputs/integrated_review.json
 ```
 
-The [saved integrated review](outputs/integrated_review.json) records the default run. The optional `PYTHONPATH=src python -B scripts/generate_phase2_results.py` command rewrites the four standalone Meridian reports. Use a disposable copy when comparing those reports with the archived baseline. No historical data refresh is needed. A clean dependency install and browser launch remain open in the managed test environment.
+The two hashes should be `ac6656fe0e3c5f648e0e06efcc4ba65eb9455c73a98bfe34cfd256c27221b655`. This uses the default configuration. The changed case under `docs/evidence/stage5b/` is the preserved locked experiment.
 
-## Purdue GenAI evidence review
+## Financial evidence and assumptions
 
-Create a key in GenAI Studio under **Settings → Account → API Keys**. Select an accessible API model ID and confirm the serving backend in Purdue's Hosted Models guide. Copy `.env.example` to a local ignored `.env` if one does not exist, then enter `GENAI_API_KEY`, `GENAI_MODEL`, and `GENAI_BACKEND` (`vllm` or `ollama`). Load the file in the shell before starting Streamlit:
+The baseline uses 59 monthly returns through September 30 and the Vanguard July 31 holding filed September 28. The historical Walmart valuation uses **7.00% WACC** and **2.50% terminal growth**. The **8.1675% proposed WACC** is a separate, unapproved discount-rate sensitivity. The **−25% equity shock**, **−10% paper-review trigger**, and **90-day holdings-age limit** are provisional modeling settings. Actual starting holdings, position-sized liquidity, execution costs, issuer and derivative treatment, and rolling after-cost return evidence remain unresolved. The case does not establish full mandate compliance or an independently verified fair value. [Financial design](docs/CAPSTONE_FINANCIAL_DESIGN.md) · [Corporate evidence](CAPSTONE_STAGE3B_REPORT.md)
+
+## Purdue GenAI
+
+The deterministic app runs without any API key. To request a new evidence review, create a Purdue key under **Settings → Account → API Keys**, choose a model ID available to your account and confirm its backend. Copy the blank example to an ignored local `.env` if needed and set `GENAI_API_KEY`, `GENAI_MODEL` and `GENAI_BACKEND` locally. Use file permissions of `600`. Before running the same launch command above, load it in that shell:
 
 ```sh
+set +x
 set -a
 . ./.env
 set +a
-PYTHONPATH=src python -B -m streamlit run app.py --server.fileWatcherType poll
 ```
 
-In the app, select **Request Purdue evidence review**. Review each finding against its cited evidence and record a disposition. If API access fails, use **Manual fallback and exact prompt** to run that prompt in Purdue GenAI Studio, then paste its unedited JSON response with the model ID and the fallback reason. Download the audit record after recording your validation. The app never calls Purdue on startup. Open material findings keep the evidence review blocked. The financial model and student recommendation are independent of AI output. [Purdue API guide](https://docs.rcac.purdue.edu/services/genai/api/) · [Validation and AI-use record](docs/validation-and-ai-use.md)
+Click **Request Purdue evidence review** to call the API. If it fails, use **Manual fallback and exact prompt** to submit the same prompt through Purdue GenAI Studio and paste its raw JSON response with the model and failure reason. Review each finding against its cited evidence before saving a disposition and downloading the audit record. Financial calculations and recommendations are separate from the AI evidence gate. [Purdue API setup](CAPSTONE_STAGE4_REPORT.md#set-up-purdue-genai-credentials) · [AI-use and validation record](docs/validation-and-ai-use.md)
 
-## Run the Walmart baseline
-
-Use CPython 3.12.5 to match the archive. The copied component uses the Python standard library and local modules. For the scenario report:
-
-```sh
-cd corporate/walmart
-python3.12 -B walmart_project1_v3_final_scenarios.py
-```
-
-The archived seven-command harness, `walmart_project1_cold_run.py`, writes its report into the component directory. Run it in a disposable copy for regression evidence. Its existing V2 growth regression belongs to Project 1. For the new capstone experiment, the student independently writes and commits the AI-off prediction before the experiment runs.
-
-From the repository root, validate the dated inputs and reproduce the proposed WACC diagnostic with the standard library:
-
-```sh
-python3.12 -B -m corporate.walmart.evidence
-python3.12 -B -m unittest discover -s corporate/walmart/tests -p 'test*.py' -v
-```
-
-## Repository structure
+## Project layout
 
 | Path | Contents |
 |---|---|
-| `app.py`, `src/project2_engine/` | Streamlit UI, frozen Meridian engine, and integrated stress and decision evidence gates |
-| `config/`, `data/`, `outputs/` | Mandate, provisional stress settings, historical evidence, and baseline and integrated outputs |
-| `tests/`, `scripts/` | Legacy and integrated tests, report generators, and explicit data-refresh utility |
-| `corporate/walmart/` | Walmart V3 and V2 dependencies, dated scenario adapter, diagnostics and regression harness |
-| `docs/` | [Reuse register](docs/REUSE_REGISTER.md), [initial audit](docs/CAPSTONE_INITIAL_AUDIT.md), [baseline report](docs/CAPSTONE_BASELINE_REPORT.md), [financial design](docs/CAPSTONE_FINANCIAL_DESIGN.md), and execution evidence |
-
-## Git and course publication
-
-The local worktree now uses ordinary `.git` metadata. The Capstone is intended for the `Capstone Project/` subdirectory of the existing course repository. Keep this README alongside `app.py` so the setup commands run from that subdirectory. See the [review-only import and prediction lock workflow](docs/STAGE5B_WORKFLOW.md).
+| `app.py`, `src/project2_engine/` | Streamlit interface and Meridian portfolio, integrated stress, and evidence-review logic |
+| `corporate/walmart/` | Reused V3 valuation, scenario adapter and corporate verification tests |
+| `config/`, `data/`, `outputs/` | Frozen data, assumptions and executed baseline evidence |
+| `tests/`, `scripts/` | Software regression, validation and export entry points |
+| `docs/` | [Reuse register](docs/REUSE_REGISTER.md), [validation index](docs/VALIDATION_INDEX.md), [baseline reproduction](docs/CAPSTONE_BASELINE_REPORT.md) and preserved execution records |

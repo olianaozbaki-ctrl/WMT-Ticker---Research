@@ -23,9 +23,13 @@ The app withholds evidence-review readiness on missing review, pending analyst d
 - The saved fallback reason reports two live API responses rejected by the narrative-format guard. The user reported that an initial manual reply also had a formatting issue and that a follow-up clarification preceded the accepted manual Purdue reply. The rejected bodies and clarification text were not supplied. The preserved exact prompt is the application prompt, and the preserved response is the unedited accepted manual paste.
 - The validated manual record reports `gpt-oss:120b`, captured December 7, 2026 at 16:12:43 UTC. It contains the evidence packet, original response and all eight dispositions. Findings **3, 6 and 8** were corrected and left open. Findings **1, 2, 4, 5 and 7** were confirmed open. **ChatGPT assisted in drafting the analyst dispositions. Independent student source verification is not separately confirmed.**
 - Replaying the readiness rules with the actual record yielded **BLOCKED_MATERIAL_FINDINGS**, **zero unreviewed findings**, and open material findings **1–7**. Finding 8 is low severity. The evidence gate left deterministic results unchanged. Stage 4 fixtures and tests remain separate from this actual execution.
-- The new Locked Changed-Input Record remains pending the student's independent AI-off prediction and pre-run GitHub commit.
+- The Locked Changed-Input Record is complete and is linked below. The published prediction records ChatGPT assistance and the student's reported instructor waiver. The waiver has not been independently confirmed.
 
 [Stage 5A chronology and all eight dispositions](../CAPSTONE_STAGE5A_REPORT.md) · [Accepted manual audit](evidence/stage5a/live-2026-12-07/purdue-manual-validated.json) · [Independent verification](evidence/stage5a/live-2026-12-07/verification.log) · [Stage 4 implementation](../CAPSTONE_STAGE4_REPORT.md) · [Course instructions](https://raw.githubusercontent.com/CinderZhang/FIN43900-Fall2026/main/projects/capstone-integrated-financial-analysis-system.md)
+
+## Stage 8A browser verification
+
+On December 7, 2026 the student reported a fresh macOS Terminal install with no broken requirements and observed the revised app in Chrome at `http://127.0.0.1:8503`. The committee dashboard, valuation basis and portfolio stress comparison rendered, and the integrated JSON was downloaded. ChatGPT independently confirmed that the browser download exactly matched the frozen baseline by SHA-256 and byte comparison. Other browser interactions were outside this check. Automated render and control tests are recorded separately. [Stage 8A report](../CAPSTONE_STAGE8A_REPORT.md) | [Download comparison](evidence/stage8a/browser-download-verification.log) | [Validation index](VALIDATION_INDEX.md)
 
 ## Locked Changed-Input Record
 

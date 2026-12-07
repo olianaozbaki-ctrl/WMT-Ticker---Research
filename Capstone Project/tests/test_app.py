@@ -15,8 +15,22 @@ class StreamlitAppTests(unittest.TestCase):
         self.assertEqual(list(app.exception), [])
         self.assertEqual(
             app.title[0].value,
-            "Meridian Foundation Investment Management Application",
+            "Walmart Valuation and Meridian Portfolio Risk",
         )
+        self.assertEqual(
+            [tab.label for tab in app.tabs],
+            ["Integrated stress", "Meridian portfolio and mandate", "AI evidence review"],
+        )
+        self.assertEqual(
+            [(metric.label, metric.value) for metric in app.metric[:2]],
+            [("Combined stress loss", "$13,019,603"), ("Incremental Walmart loss", "$19,603")],
+        )
+        summary_text = "\n".join(item.value for item in app.markdown[:5])
+        for value in (
+            "HOLD funded deployment", "REVISE before decision-use approval",
+            "REVIEW_REQUIRED", "BIL 48.0%", "VT 52.0%",
+        ):
+            self.assertIn(value, summary_text)
         self.assertGreaterEqual(len(app.dataframe), 4)
         downloads = app.get("download_button")
         self.assertEqual(len(downloads), 3)

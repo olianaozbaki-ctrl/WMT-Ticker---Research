@@ -1,4 +1,4 @@
-"""Streamlit interface for the Meridian Foundation investment review."""
+"""Streamlit interface for the integrated Walmart and Meridian committee review."""
 
 from pathlib import Path
 
@@ -13,6 +13,7 @@ from project2_engine.phase2 import TICKERS
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
+APP_TITLE = "Walmart Valuation and Meridian Portfolio Risk"
 
 
 def pct(value: float) -> str:
@@ -48,12 +49,46 @@ def percent_or_dash(value: float | None) -> str:
     return "—" if value is None else f"{value:.2%}"
 
 
+def usd_or_dash(value: float | None) -> str:
+    return "—" if value is None else f"${value:,.0f}"
+
+
+def render_committee_summary(review: dict, mandate: dict) -> None:
+    modeled = next(
+        (row for row in review["portfolios"] if row["kind"] == "provisional_model_portfolio"),
+        {},
+    )
+    with st.container(border=True):
+        st.header("Committee decision")
+        action, readiness = st.columns(2)
+        action.markdown(f"**Financial recommendation**  \n{review['financial_recommendation']}")
+        readiness.markdown(f"**System-use recommendation**  \n{review['system_use_recommendation']}")
+        st.markdown(f"**Risk-review status:** {review['risk_review_status']}")
+        st.caption(review["risk_review_rationale"])
+        allocation, combined, overlay = st.columns([2, 1, 1])
+        allocation.markdown("**Modeled portfolio allocation**")
+        weights = modeled.get("weights")
+        allocation.write(format_weights(weights) if weights is not None else "Unavailable")
+        combined.metric("Combined stress loss", usd_or_dash(modeled.get("combined_loss_usd")))
+        combined.caption(f"Portfolio return in scenario: {percent_or_dash(modeled.get('combined_return'))}")
+        overlay.metric("Incremental Walmart loss", usd_or_dash(modeled.get("incremental_walmart_loss_usd")))
+        overlay.caption("Walmart contribution within the combined stress.")
+        st.caption(
+            f"{mandate['decision_context']['intended_user']} · "
+            f"{mandate['horizon_years']}-year horizon · annual rebalancing · "
+            "Paper review only. Full mandate compliance has not been established."
+        )
+        st.caption(review["financial_rationale"])
+
+
 def render_integrated_review(review: dict) -> None:
-    st.header("Walmart look-through risk review")
-    st.write(f"**Financial recommendation:** {review['financial_recommendation']}")
-    st.write(f"**System-use recommendation:** {review['system_use_recommendation']}")
-    st.write(f"**Risk-review status:** {review['risk_review_status']}. {review['risk_review_rationale']}")
-    st.caption(review["financial_rationale"])
+    st.header("Walmart look-through stress")
+    st.write(
+        "Walmart's downside-to-base DCF ratio supplies the stock shock. Meridian applies it to "
+        "Walmart's historical share of VT after the broad equity move. This adds issuer-level "
+        "attribution and an evidence check to the portfolio review. The broad equity shock drives "
+        "most of the illustrated loss, and Meridian's optimizer sets the weights independently."
+    )
     if review["evidence_issues"]:
         st.error(" · ".join(review["evidence_issues"]))
     assumptions = review["assumptions"]
@@ -64,53 +99,77 @@ def render_integrated_review(review: dict) -> None:
             f"paper-review loss trigger {assumptions['paper_review_trigger']:.0%} · "
             f"maximum holdings age {assumptions['max_holdings_age_days']} days"
         )
+    st.subheader("Valuation basis")
     corporate = review["corporate"]
     if corporate:
-        st.write(
-            f"**Walmart conditional DCF** · historical WACC {corporate['historical_wacc']:.2%} · "
-            f"proposed WACC {corporate['proposed_wacc']:.4%} pending approval · "
-            f"terminal growth {corporate['terminal_growth']:.2%}"
+        historical, proposed, terminal = st.columns(3)
+        historical.metric("Historical WACC", f"{corporate['historical_wacc']:.2%}")
+        proposed.metric("Proposed WACC sensitivity", f"{corporate['proposed_wacc']:.4%}")
+        terminal.metric("Terminal growth", f"{corporate['terminal_growth']:.2%}")
+        st.caption(
+            "The overlay uses the historical WACC cases. The proposed WACC is an unapproved "
+            "discount-only sensitivity. Both valuation sets are conditional estimates."
         )
         st.dataframe([
             {
                 "Scenario": name.title(),
-                "Historical WACC (USD/basic share)": f"${case['historical_per_share']:.2f}",
-                "Proposed WACC sensitivity (USD/basic share)": f"${case['proposed_wacc_per_share']:.2f}",
+                "Historical WACC value": case["historical_per_share"],
+                "Proposed WACC value": case["proposed_wacc_per_share"],
                 "Modeled controls passed": case["model_financing_feasible"],
             }
             for name, case in corporate["scenarios"].items()
-        ], hide_index=True, use_container_width=True)
-        st.write(f"Hypothetical Walmart repricing from the historical WACC cases: **{review['walmart_repricing']:.4%}**")
+        ], column_config={
+            "Historical WACC value": st.column_config.NumberColumn(
+                "Historical WACC · USD/basic share", format="$%.2f"
+            ),
+            "Proposed WACC value": st.column_config.NumberColumn(
+                "Proposed WACC · USD/basic share", format="$%.2f"
+            ),
+        }, hide_index=True, use_container_width=True)
+        st.write(f"Hypothetical Walmart repricing: **{review['walmart_repricing']:.4%}**")
         vintages = corporate["proposed_wacc_unknown_release_vintages"]
         if vintages:
-            st.caption("Proposed sensitivity vintage gaps: " + ", ".join(vintages))
+            st.caption("Proposed sensitivity inputs with unverified release vintages: " + ", ".join(vintages))
+    else:
+        st.info("Corporate valuation evidence is unavailable for this review.")
     holding = review["holdings"]
     if holding:
-        st.markdown(
-            f"**Walmart in VT:** {holding['calculated_weight']['value']:.6%} of fund net assets · "
-            f"${holding['holding_market_value']['value']:,} thousand holding value / "
-            f"${holding['fund_net_assets']['value']:,} thousand fund net assets · "
-            f"observed {holding['observation_date']} ({review['holdings_age_days']} days old) · "
-            f"public {holding['public_availability_date']} · retrieved {holding['retrieval_date']} UTC "
-            f"· [SEC holdings schedule]({holding['source_url']})"
-        )
+        with st.expander("Verified historical holdings evidence"):
+            st.markdown(
+                f"**Walmart in VT:** {holding['calculated_weight']['value']:.6%} of fund net assets. "
+                f"Reported Walmart holding value: ${holding['holding_market_value']['value']:,} thousand. "
+                f"Reported fund net assets: ${holding['fund_net_assets']['value']:,} thousand."
+            )
+            st.write(
+                f"Observed {holding['observation_date']} ({review['holdings_age_days']} days old at cutoff) · "
+                f"public {holding['public_availability_date']} · retrieved {holding['retrieval_date']} UTC"
+            )
+            st.markdown(f"[SEC holdings schedule]({holding['source_url']})")
     if review["portfolios"]:
-        st.caption(f"Scenario dollar impacts use the ${review['portfolio_case_value_usd']:,.0f} case portfolio.")
+        st.subheader("Portfolio stress comparison")
+        st.caption(f"Dollar impacts use the {usd_or_dash(review['portfolio_case_value_usd'])} case portfolio.")
         st.dataframe([
             {
                 "Portfolio": portfolio_label(row["name"]),
-                "Allocation": format_weights(row["weights"]),
-                "Walmart exposure": percent_or_dash(row.get("walmart_exposure")),
-                "Isolated Walmart (bp)": round(row["isolated_walmart_return"] * 10000, 2)
-                if "isolated_walmart_return" in row else None,
-                "Isolated Walmart loss (USD)": row.get("isolated_walmart_loss_usd"),
-                "Broad equity stress": percent_or_dash(row.get("broad_equity_return")),
-                "Incremental Walmart loss in combined case (USD)": row.get("incremental_walmart_loss_usd"),
-                "Combined stress": percent_or_dash(row.get("combined_return")),
-                "Combined loss (USD)": row.get("combined_loss_usd"),
+                "Broad equity": percent_or_dash(row.get("broad_equity_return")),
+                "Combined return": percent_or_dash(row.get("combined_return")),
+                "Combined loss": usd_or_dash(row.get("combined_loss_usd")),
+                "Walmart overlay loss": usd_or_dash(row.get("incremental_walmart_loss_usd")),
             }
             for row in review["portfolios"]
         ], hide_index=True, use_container_width=True)
+        with st.expander("Allocations, look-through exposure and isolated Walmart loss"):
+            st.dataframe([
+                {
+                    "Portfolio": portfolio_label(row["name"]),
+                    "Allocation": format_weights(row["weights"]),
+                    "Walmart exposure": f"{row['walmart_exposure']:.4%}" if "walmart_exposure" in row else "—",
+                    "Isolated Walmart (bp)": f"{row['isolated_walmart_return'] * 10000:.2f}"
+                    if "isolated_walmart_return" in row else "—",
+                    "Isolated Walmart loss": usd_or_dash(row.get("isolated_walmart_loss_usd")),
+                }
+                for row in review["portfolios"]
+            ], hide_index=True, use_container_width=True)
     with st.expander("Integrated review limitations"):
         for note in review["limitations"]:
             st.write(f"- {note}")
@@ -120,47 +179,13 @@ def render_integrated_review(review: dict) -> None:
     )
 
 
-def main() -> None:
-    st.set_page_config(page_title="Meridian Foundation — Investment Review", layout="wide")
-    result, integrated_review = analysis()
-    st.title("Meridian Foundation Investment Management Application")
-    st.caption(
-        "OpenAI Codex assisted with architecture, implementation, tests, and documentation. "
-        "The student owns the analysis and investment decision. Educational project only; "
-        "not investment advice."
-    )
-    mandate = load_mandate(PROJECT_ROOT / "config" / "mandate.json")
+def render_meridian_review(result: dict, mandate: dict) -> None:
     objective_label = cpi_objective_label(mandate["objective"]["real_return_spread"])
-    decision = result["decision_support"]
-    summary = st.container(border=True)
-    with summary:
-        st.subheader("Mandate and candidate decision")
-        summary_columns = st.columns(3)
-        summary_columns[0].markdown(
-            f"**Intended committee user**  \n{mandate['decision_context']['intended_user']}"
-        )
-        summary_columns[1].markdown(
-            f"**Investment horizon**  \n{mandate['horizon_years']} years; annual rebalancing"
-        )
-        summary_columns[2].markdown(
-            f"**Model-generated disposition**  \n{decision['candidate_disposition_for_student_review']} — aligned with the final written HOLD recommendation"
-        )
-        st.write(
-            "**Original client mandate:** seek CPI + 4% annually after costs over rolling "
-            f"five-year periods. The current configured {objective_label} expected-return hurdle is a modeled "
-            "feasibility proxy, not evidence that the rolling realized objective will be met."
-        )
-        st.caption(
-            "Current candidate: HOLD funded deployment while material mandate evidence remains "
-            "unverified. This is decision support; the investment judgment remains yours."
-        )
-    st.warning(
-        "Portfolio analysis for committee review. Model feasibility is separate from verified "
-        "mandate compliance; actual holdings, position-sized liquidity evidence, issuer exposure, "
-        "and observed transaction costs remain unavailable."
+    st.header("Meridian mandate and portfolio comparisons")
+    st.write(
+        "Meridian seeks CPI + 4% annually after costs over rolling five-year periods. "
+        f"The configured {objective_label} expected-return hurdle is a model feasibility proxy."
     )
-    render_integrated_review(integrated_review)
-    render_evidence_review(integrated_review, mandate)
     output_path = PROJECT_ROOT / "outputs" / "phase2_results.md"
     if output_path.exists():
         st.download_button(
@@ -359,13 +384,9 @@ def main() -> None:
     st.caption(
         f"Stress calculations use market observations through "
         f"{result['stress_matrix']['market_data_as_of']} ({result['stress_matrix']['market_return_observations']} monthly returns), "
-        f"available by the historical signal decision date {result['stress_matrix']['decision_date']}. "
+        f"under the historical decision cutoff {result['stress_matrix']['decision_date']}. "
         "The DGS10 row is historical validation evidence, not a current quote."
     )
-    if not result["stress_matrix"]["return_hurdle_cpi"]["point_in_time_valid_for_decision_date"]:
-        st.error("Stress decision stop: the CPI hurdle was not point-in-time valid for the DGS10 decision date. Numerical optimizer feasibility below is conditional only.")
-    else:
-        st.success(f"Point-in-time CPI gate passed using BLS observations dated {cpi['prior_observation_date']} and {cpi['current_observation_date']}, available {cpi['current_availability_date']} before the {cpi['decision_date']} decision.")
     stress_rows = result["stress_matrix"]["scenarios"]
     selected_stress = st.multiselect("Scenarios", [row["scenario"] for row in stress_rows], default=[row["scenario"] for row in stress_rows])
     stress_table_rows = [
@@ -416,10 +437,7 @@ def main() -> None:
             file_name="phase4a_decision_support.md",
             mime="text/markdown",
         )
-    st.warning(
-        f"Model-generated disposition: {decision['candidate_disposition_for_student_review']}. "
-        f"{decision['candidate_action']} The final student-owned process recommendation is documented in the decision memo."
-    )
+    st.caption(f"Archived standalone Meridian disposition: {decision['candidate_disposition_for_student_review']}.")
     cpi_status = decision["point_in_time_cpi"]
     if cpi_status["admissible_for_stress_decision"]:
         st.info(
@@ -453,6 +471,27 @@ def main() -> None:
         st.write(f"- {item}")
     st.write("**Conditions that would change the current disposition**")
     st.dataframe([{"Current outcome": row["current_outcome"], "Change to": row["change_to"], "Condition": row["condition"]} for row in decision["reversal_conditions"]], use_container_width=True, hide_index=True)
+
+
+def main() -> None:
+    st.set_page_config(page_title=APP_TITLE, layout="wide")
+    result, integrated_review = analysis()
+    st.title(APP_TITLE)
+    st.caption(
+        "OpenAI Codex assisted with the build. Purdue GenAI Studio assists with evidence review. "
+        "The student owns the analysis and decision. Educational use only. This is not investment advice."
+    )
+    mandate = load_mandate(PROJECT_ROOT / "config" / "mandate.json")
+    render_committee_summary(integrated_review, mandate)
+    integrated, meridian, evidence = st.tabs(
+        ["Integrated stress", "Meridian portfolio and mandate", "AI evidence review"]
+    )
+    with integrated:
+        render_integrated_review(integrated_review)
+    with meridian:
+        render_meridian_review(result, mandate)
+    with evidence:
+        render_evidence_review(integrated_review, mandate)
 
 
 if __name__ == "__main__":

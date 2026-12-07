@@ -1,0 +1,8 @@
+Stage 8A download integrity check
+Student-reported Chrome run: December 7, 2026, http://127.0.0.1:8503
+Input: browser download integrated_review (2).json
+Reference: outputs/integrated_review.json
+Method: cmp -s; SHA-256 of each file
+cmp exit: 0
+download: 6243 bytes; SHA-256 ac6656fe0e3c5f648e0e06efcc4ba65eb9455c73a98bfe34cfd256c27221b655
+baseline: 6243 bytes; SHA-256 ac6656fe0e3c5f648e0e06efcc4ba65eb9455c73a98bfe34cfd256c27221b655
