@@ -71,9 +71,6 @@ python3.12 -B -m unittest discover -s corporate/walmart/tests -p 'test*.py' -v
 | `corporate/walmart/` | Walmart V3 and V2 dependencies, dated scenario adapter, diagnostics and regression harness |
 | `docs/` | [Reuse register](docs/REUSE_REGISTER.md), [initial audit](docs/CAPSTONE_INITIAL_AUDIT.md), [baseline report](docs/CAPSTONE_BASELINE_REPORT.md), [financial design](docs/CAPSTONE_FINANCIAL_DESIGN.md), and execution evidence |
 
-The managed workspace denied creation of the conventional `.git` path. The local repository metadata for this working tree is in ignored `.capstone-git/`. Use this form from the workspace root to inspect it:
+## Git and course publication
 
-```sh
-git --git-dir="$PWD/.capstone-git" --work-tree="$PWD" status
-git --git-dir="$PWD/.capstone-git" --work-tree="$PWD" log -1 --oneline
-```
+The local worktree now uses ordinary `.git` metadata. The Capstone is intended for the `Capstone Project/` subdirectory of the existing course repository. Keep this README alongside `app.py` so the setup commands run from that subdirectory. See the [review-only import and prediction lock workflow](docs/STAGE5B_WORKFLOW.md).
