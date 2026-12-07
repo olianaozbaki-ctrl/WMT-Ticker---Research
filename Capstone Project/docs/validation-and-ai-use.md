@@ -26,3 +26,83 @@ The app withholds evidence-review readiness on missing review, pending analyst d
 - The new Locked Changed-Input Record remains pending the student's independent AI-off prediction and pre-run GitHub commit.
 
 [Stage 5A chronology and all eight dispositions](../CAPSTONE_STAGE5A_REPORT.md) · [Accepted manual audit](evidence/stage5a/live-2026-12-07/purdue-manual-validated.json) · [Independent verification](evidence/stage5a/live-2026-12-07/verification.log) · [Stage 4 implementation](../CAPSTONE_STAGE4_REPORT.md) · [Course instructions](https://raw.githubusercontent.com/CinderZhang/FIN43900-Fall2026/main/projects/capstone-integrated-financial-analysis-system.md)
+
+## Locked Changed-Input Record
+
+### Pre-Run Prediction
+
+**Date:** December 7, 2026
+
+**Author:** Oliana Ozbaki
+
+**Selected experiment:** Broad equity market stress sensitivity
+
+**Experiment question:** How does increasing the severity of a broad
+equity market decline affect the modeled portfolio's stress losses
+and investment recommendations?
+
+**Input file:** `config/integrated_risk.json`
+
+**Input parameter:** `broad_equity_shock`
+
+**Original value:** -0.25 (-25%)
+
+**New value:** -0.35 (-35%)
+
+**Controlled variables:** All other valuation assumptions, portfolio
+weights, Walmart holdings data, decision thresholds, and financial
+inputs will remain unchanged.
+
+**Expected financial outcomes:** I expect the combined portfolio
+loss to increase because 52% of the modeled portfolio is allocated
+to VT. The broad equity component of the portfolio loss is expected
+to increase from 13.0% to 18.2%. The combined stress loss is expected
+to be approximately $18.2 million for the $100 million portfolio.
+Walmart's standalone valuation, portfolio exposure, and isolated
+stress loss are expected to remain unchanged. The incremental
+Walmart loss within the combined scenario is expected to decrease
+slightly because the issuer-specific shock applies to the remaining
+equity value following the broad market decline.
+
+**Financial reasoning:** Increasing the severity of the equity
+market shock should negatively affect the portfolio because of
+its exposure to VT. Since the portfolio weights and underlying
+Walmart valuation assumptions remain unchanged, the increase in
+overall losses should primarily result from the broader market
+decline rather than changes in Walmart's financial performance.
+
+**Expected risk-review status:** REVIEW_REQUIRED, as the combined
+stress loss is expected to remain above the provisional 10%
+loss trigger in magnitude.
+
+**Expected financial recommendation:** HOLD funded deployment.
+
+**Expected system-use recommendation:** REVISE before decision-use
+approval.
+
+**Decision reasoning:** Although the increased equity shock is
+expected to result in a larger portfolio loss, the original
+recommendations should remain unchanged because the existing
+financial and policy evidence gaps have not been resolved.
+
+**Baseline reference:** `outputs/integrated_review.json`
+
+**Baseline SHA-256:**
+`ac6656fe0e3c5f648e0e06efcc4ba65eb9455c73a98bfe34cfd256c27221b655`
+
+**Baseline combined stress return:** -13.0196%
+
+**Planned execution command:**
+
+`PYTHONPATH=src "$runner" -B -m scripts.generate_integrated_review --output "$work/changed-review.json"`
+
+**AI-use disclosure:** ChatGPT assisted with selecting the
+experiment, developing the pre-run prediction, and drafting
+this record. AI assistance was used based on the instructor's
+waiver of the AI-off prediction requirement.
+
+### Post-Run Results
+
+Pending execution following publication of the locked prediction
+to GitHub.
+**Pre-run baseline commit:** `b186b6cf55c6f5f0436375075a171676349dadee`
