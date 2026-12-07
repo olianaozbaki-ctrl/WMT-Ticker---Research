@@ -176,6 +176,7 @@ def validate_review_response(raw, packet):
                     or not value.isprintable()
                     or re.search(r"[\d<>\[\]`]|https?\s*:|www\.", value, re.IGNORECASE)):
                 raise ReviewError(f"Finding {index} must use bounded qualitative plain text without digits or links.")
+            _protect_secret(value)
     return findings
 
 

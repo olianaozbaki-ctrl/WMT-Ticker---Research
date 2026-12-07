@@ -1,0 +1,7 @@
+Direct byte comparison: both downloaded financial exports also match the tracked Stage 3C export.
+Exact prompt, evidence fingerprint, accepted response, eight dispositions and recomputed readiness verified.
+ac6656fe0e3c5f648e0e06efcc4ba65eb9455c73a98bfe34cfd256c27221b655 integrated-review-before.json
+ac6656fe0e3c5f648e0e06efcc4ba65eb9455c73a98bfe34cfd256c27221b655 integrated-review-after.json
+470781ced6423c8460c1bb308aedef2fbb234404d8a22922f4c746c2e98117f9 purdue-manual-validated.json
+All 148 reference files match archived hashes.
+Regression runtime: 3.12.4 PyArrow 20.0.0

@@ -7,3 +7,5 @@ docs/evidence/stage3/*.log -text whitespace=-blank-at-eof
 docs/evidence/stage3b/*.log -text whitespace=-blank-at-eof
 docs/evidence/stage3c/*.log -text whitespace=-blank-at-eof
 docs/evidence/stage4/*.log -text whitespace=-blank-at-eof
+docs/evidence/stage5a/*.log -text whitespace=-blank-at-eof
+docs/evidence/stage5a/live-2026-12-07/*.log -text whitespace=-blank-at-eof

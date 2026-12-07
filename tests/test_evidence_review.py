@@ -60,6 +60,12 @@ class ResponseValidationTests(unittest.TestCase):
             with self.subTest(response_type=type(raw)), self.assertRaises(ai.ReviewError):
                 ai.validate_review_response(raw, self.packet)
 
+    def test_json_escaped_credential_is_discarded_before_export(self):
+        raw = MOCK_RESPONSE.replace(MOCK_FINDING["concern"], r"\u0066ixture-placeholder")
+        with patch.dict(os.environ, {"GENAI_API_KEY": "fixture-placeholder"}):
+            with self.assertRaisesRegex(ai.ReviewError, "credential and was discarded"):
+                ai.validate_review_response(raw, self.packet)
+
 
 class PurdueTransportMockTests(unittest.TestCase):
     def setUp(self):

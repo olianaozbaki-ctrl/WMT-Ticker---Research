@@ -1,0 +1,25 @@
+test_changed_packet_and_underlying_evidence_failure (test_evidence_review.AnalystWorkflowTests.test_changed_packet_and_underlying_evidence_failure) ... ok
+test_disposition_requires_verification_note (test_evidence_review.AnalystWorkflowTests.test_disposition_requires_verification_note) ... ok
+test_exact_prompt_and_manual_response_are_preserved (test_evidence_review.AnalystWorkflowTests.test_exact_prompt_and_manual_response_are_preserved) ... ok
+test_manual_fallback_requires_reason_and_model (test_evidence_review.AnalystWorkflowTests.test_manual_fallback_requires_reason_and_model) ... ok
+test_streamlit_manual_workflow_with_mocked_response (test_evidence_review.AnalystWorkflowTests.test_streamlit_manual_workflow_with_mocked_response) ... ok
+test_unreviewed_open_material_and_correction_gate (test_evidence_review.AnalystWorkflowTests.test_unreviewed_open_material_and_correction_gate) ... ok
+test_authentication_rate_limit_and_redirect_errors (test_evidence_review.PurdueTransportMockTests.test_authentication_rate_limit_and_redirect_errors) ... ok
+test_missing_credentials_and_invalid_backend_make_no_request (test_evidence_review.PurdueTransportMockTests.test_missing_credentials_and_invalid_backend_make_no_request) ... ok
+test_null_invalid_and_incomplete_envelopes (test_evidence_review.PurdueTransportMockTests.test_null_invalid_and_incomplete_envelopes) ... ok
+test_ollama_request_uses_format_field (test_evidence_review.PurdueTransportMockTests.test_ollama_request_uses_format_field) ... ok
+test_oversized_envelope (test_evidence_review.PurdueTransportMockTests.test_oversized_envelope) ... ok
+test_response_that_echoes_key_is_discarded (test_evidence_review.PurdueTransportMockTests.test_response_that_echoes_key_is_discarded) ... ok
+test_timeout_does_not_repeat_exception_contents (test_evidence_review.PurdueTransportMockTests.test_timeout_does_not_repeat_exception_contents) ... ok
+test_vllm_request_is_bounded_and_api_response_is_preserved (test_evidence_review.PurdueTransportMockTests.test_vllm_request_is_bounded_and_api_response_is_preserved) ... ok
+test_all_required_evidence_is_included (test_evidence_review.ResponseValidationTests.test_all_required_evidence_is_included) ... ok
+test_json_escaped_credential_is_discarded_before_export (test_evidence_review.ResponseValidationTests.test_json_escaped_credential_is_discarded_before_export) ... ok
+test_missing_and_oversized_responses (test_evidence_review.ResponseValidationTests.test_missing_and_oversized_responses) ... ok
+test_rejects_invalid_shape_duplicate_keys_and_invalid_severity (test_evidence_review.ResponseValidationTests.test_rejects_invalid_shape_duplicate_keys_and_invalid_severity) ... ok
+test_rejects_numbers_links_and_invalid_text_in_narrative (test_evidence_review.ResponseValidationTests.test_rejects_numbers_links_and_invalid_text_in_narrative) ... ok
+test_unknown_repeated_and_missing_evidence_ids_are_rejected (test_evidence_review.ResponseValidationTests.test_unknown_repeated_and_missing_evidence_ids_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.079s
+
+OK
