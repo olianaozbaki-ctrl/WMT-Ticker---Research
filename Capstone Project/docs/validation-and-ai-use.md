@@ -103,6 +103,23 @@ waiver of the AI-off prediction requirement.
 
 ### Post-Run Results
 
-Pending execution following publication of the locked prediction
-to GitHub.
+**Published prediction:** [32d677179edb84bc1be93c8e240bff57d75784b0](https://github.com/olianaozbaki-ctrl/WMT-Ticker---Research/blob/32d677179edb84bc1be93c8e240bff57d75784b0/Capstone%20Project/docs/validation-and-ai-use.md). The disposable checkout and local remote-tracking ref matched this lock.
+
 **Pre-run baseline commit:** `b186b6cf55c6f5f0436375075a171676349dadee`
+
+**Executed:** December 7, 2026, 12:46:51 PM EST, Python 3.12.4, exit code 0. Only `config/integrated_risk.json` changed, from `broad_equity_shock = -0.25` to `-0.35`. The full checkout diff matched the saved one-line input patch.
+
+| Modeled portfolio | Baseline | Changed case | Difference |
+|---|---:|---:|---:|
+| Broad equity stress return | −13.0000% | −18.2000% | −5.2000 pp |
+| Incremental Walmart loss | $19,603.04 | $16,989.30 | −$2,613.74 |
+| Combined portfolio stress return | −13.0196% | −18.2170% | −5.1974 pp |
+| Combined portfolio loss | $13,019,603.04 | $18,216,989.30 | +$5,197,386.26 |
+
+The actual results matched the predicted directions, including the approximately $18.2M combined loss. The fixed Walmart shock applied to 65% of its pre-shock equity exposure, down from 75%, reducing the incremental overlay. Broad equity losses increased by $5.2M and drove the net increase. The $100M case value, 48% BIL / 52% VT weights, Walmart valuations, 0.219255% look-through exposure, $26,137.38 isolated Walmart loss, holdings, cutoff, and provisional thresholds were unchanged.
+
+**Decision effect:** The risk-review status stayed **REVIEW_REQUIRED**. The recommendations stayed **HOLD funded deployment** and **REVISE before decision-use approval**.
+
+**AI disclosure:** ChatGPT assisted with selecting the experiment, developing the prediction, and drafting the record. The student reports an instructor waiver of the AI-off prediction requirement. The waiver was not independently verified.
+
+[Stage 5B report, hashes and transfer steps](../CAPSTONE_STAGE5B_REPORT.md) · [Changed-case output](evidence/stage5b/changed-review.json) · [Exact input diff](evidence/stage5b/changed-input.diff) · [Run log](evidence/stage5b/run.log) · [Exit status](evidence/stage5b/run.exit) · [Independent verification](evidence/stage5b/verification.log)

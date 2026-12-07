@@ -1,0 +1,12 @@
+diff --git a/Capstone Project/config/integrated_risk.json b/Capstone Project/config/integrated_risk.json
+index dc5feb5..b3e9c66 100644
+--- a/Capstone Project/config/integrated_risk.json	
++++ b/Capstone Project/config/integrated_risk.json	
+@@ -1,6 +1,6 @@
+ {
+   "decision_cutoff": "2026-10-05",
+-  "broad_equity_shock": -0.25,
++  "broad_equity_shock": -0.35,
+   "paper_review_trigger": -0.10,
+   "max_holdings_age_days": 90,
+   "approval_status": "provisional_unapproved"

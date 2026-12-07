@@ -1,0 +1,8 @@
+Remote-tracking ref and disposable checkout match lock: 32d677179edb84bc1be93c8e240bff57d75784b0
+Only config/integrated_risk.json changed; full checkout diff matches saved patch.
+6bacebe6b9f8062d0553cd6623fc8937392cea66a319c933a7aaf230a786f96e changed-review.json
+62456a324114b9a51a7588420f1173843aca9b437510140aaa69d266fd5dfd46 changed-input.diff
+b7dd22d9afe3d9e824d3176cd8299618bbfd4622ecb629ddec8155ab19ac8792 run.log
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa run.exit
+Baseline matches the locked tree and archived digest. Saved exit code: 0.
+All 148 original reference file hashes match.
