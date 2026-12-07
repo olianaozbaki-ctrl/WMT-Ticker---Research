@@ -1,10 +1,10 @@
-# Stage 6B–8A transfer to the course review repository
+# Stage 8B follow-up transfer to the course review repository
 
-Transfer only the files named below into the existing `Capstone Project/` folder on `capstone-import-review`. The review checkout already contains the published Stage 5B report and experiment evidence. This workflow uses the existing branch and history, with a separate local commit after review. It stops before publication.
+Transfer only the files named below into the existing `Capstone Project/` folder on `capstone-import-review`. The review checkout already contains the published Stage 5B record and the Stage 6B–8A transfer. This follow-up adds the personal Finding 3 source check and related documentation. This workflow uses the existing branch and history, with a separate local commit after review. It stops before publication.
 
 ## Copy, stage and verify in ordinary macOS Terminal
 
-The checked starting point is `8e7ec54897ffeb27d3c7480f53ec29d55ea2cccf`. If the review checkout has another HEAD or local changes, inspect them before applying the transfer. Use this block from ordinary Terminal. It assumes a Python 3.12 interpreter and the checkout and workspace paths shown below. The lock and already published evidence are checked before copying. No market data, private reference files, downloads, virtual environments or local credentials are copied.
+The checked starting point is `1380c0b970b7680c5bff29f62de3ad2391e31f11`. If the review checkout has another HEAD or local changes, inspect them before applying the transfer. Use this block from ordinary Terminal. It assumes a Python 3.12 interpreter and the checkout and workspace paths shown below. The lock and already published evidence are checked before copying. No market data, private reference files, downloads, virtual environments or local credentials are copied.
 
 ```zsh
 (
@@ -21,29 +21,15 @@ import sys
 source, repo = (Path(value).resolve(strict=True) for value in sys.argv[1:])
 prefix = "Capstone Project/"
 target = repo / prefix
-base = "8e7ec54897ffeb27d3c7480f53ec29d55ea2cccf"
+base = "1380c0b970b7680c5bff29f62de3ad2391e31f11"
 lock = "32d677179edb84bc1be93c8e240bff57d75784b0"
 files = (
-    "README.md",
-    "app.py",
-    "tests/test_app.py",
-    "CAPSTONE_STAGE6_AUDIT.md",
-    "CAPSTONE_STAGE6B_REPORT.md",
-    "CAPSTONE_STAGE7_REPORT.md",
     "CAPSTONE_STAGE8A_REPORT.md",
     "docs/VALIDATION_INDEX.md",
     "docs/validation-and-ai-use.md",
-    "docs/decision-memo.md",
     "docs/launch-post.md",
+    "docs/finding-3-source-verification.md",
     "docs/STAGE8A_REVIEW_TRANSFER.md",
-    "project-submission-manifest.csv",
-    "docs/evidence/stage6b/app-regression.exit",
-    "docs/evidence/stage6b/app-regression.log",
-    "docs/evidence/stage6b/baseline-comparison.log",
-    "docs/evidence/stage6b/corporate-regression.log",
-    "docs/evidence/stage6b/integrity.log",
-    "docs/evidence/stage6b/walmart-legacy.log",
-    "docs/evidence/stage8a/browser-download-verification.log",
 )
 
 def git(*args):
@@ -116,10 +102,7 @@ require(staged == allowed, f"staged paths differ from the reviewed file list: {s
 for rel in files:
     require(git("show", ":" + prefix + rel) == (source / rel).read_bytes(),
             f"staged bytes differ from scanned bytes at {rel}")
-legacy = prefix + "docs/evidence/stage6b/walmart-legacy.log"
-git("diff", "--cached", "--check", "--", ".", f":(exclude){legacy}")
-# Preserve the archived log's final blank line.
-git("-c", "core.whitespace=-blank-at-eof", "diff", "--cached", "--check", "--", legacy)
+git("diff", "--cached", "--check")
 print(f"Verified {len(staged)} staged paths. Published Stage 5B record and frozen artifacts match.")
 PY
 git -C "$review_repo" diff --cached --stat
@@ -137,9 +120,8 @@ git -C "$review_repo" diff --cached
 If the stat and patch are as expected, commit locally in the existing checkout. This step is for the student after review.
 
 ```zsh
-git -C "$review_repo" diff --cached --check -- . ':(exclude)Capstone Project/docs/evidence/stage6b/walmart-legacy.log' &&
-git -C "$review_repo" -c core.whitespace=-blank-at-eof diff --cached --check -- 'Capstone Project/docs/evidence/stage6b/walmart-legacy.log' &&
-git -C "$review_repo" commit -m "Finalize Capstone dashboard, written deliverables and browser verification" &&
+git -C "$review_repo" diff --cached --check &&
+git -C "$review_repo" commit -m "Document personal verification of Purdue Finding 3" &&
 git -C "$review_repo" merge-base --is-ancestor 32d677179edb84bc1be93c8e240bff57d75784b0 HEAD &&
 git -C "$review_repo" log -3 --oneline &&
 git -C "$review_repo" status --short --branch

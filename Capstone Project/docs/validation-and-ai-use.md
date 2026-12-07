@@ -21,7 +21,7 @@ The app withholds evidence-review readiness on missing review, pending analyst d
 
 - The local Streamlit execution used PyArrow 20.0.0 after the user reported resolving a compatibility issue. Both before and after financial exports are byte-identical to the tracked Stage 3C result. The recommendations and provisional assumptions are unchanged.
 - The saved fallback reason reports two live API responses rejected by the narrative-format guard. The user reported that an initial manual reply also had a formatting issue and that a follow-up clarification preceded the accepted manual Purdue reply. The rejected bodies and clarification text were not supplied. The preserved exact prompt is the application prompt, and the preserved response is the unedited accepted manual paste.
-- The validated manual record reports `gpt-oss:120b`, captured December 7, 2026 at 16:12:43 UTC. It contains the evidence packet, original response and all eight dispositions. Findings **3, 6 and 8** were corrected and left open. Findings **1, 2, 4, 5 and 7** were confirmed open. **ChatGPT assisted in drafting the analyst dispositions. Independent student source verification is not separately confirmed.**
+- The validated manual record reports `gpt-oss:120b`, captured December 7, 2026 at 16:12:43 UTC. It contains the evidence packet, original response and all eight dispositions. Findings **3, 6 and 8** were corrected and left open. Findings **1, 2, 4, 5 and 7** were confirmed open. **ChatGPT assisted in drafting the analyst dispositions. The original session did not separately substantiate a student source check. See the later Finding 3 verification below.**
 - Replaying the readiness rules with the actual record yielded **BLOCKED_MATERIAL_FINDINGS**, **zero unreviewed findings**, and open material findings **1–7**. Finding 8 is low severity. The evidence gate left deterministic results unchanged. Stage 4 fixtures and tests remain separate from this actual execution.
 - The Locked Changed-Input Record is complete and is linked below. The published prediction records ChatGPT assistance and the student's reported instructor waiver. The waiver has not been independently confirmed.
 
@@ -30,6 +30,10 @@ The app withholds evidence-review readiness on missing review, pending analyst d
 ## Stage 8A browser verification
 
 On December 7, 2026 the student reported a fresh macOS Terminal install with no broken requirements and observed the revised app in Chrome at `http://127.0.0.1:8503`. The committee dashboard, valuation basis and portfolio stress comparison rendered, and the integrated JSON was downloaded. ChatGPT independently confirmed that the browser download exactly matched the frozen baseline by SHA-256 and byte comparison. Other browser interactions were outside this check. Automated render and control tests are recorded separately. [Stage 8A report](../CAPSTONE_STAGE8A_REPORT.md) | [Download comparison](evidence/stage8a/browser-download-verification.log) | [Validation index](VALIDATION_INDEX.md)
+
+## Stage 8B personal source verification
+
+On December 7, 2026, I checked Purdue Finding 3 (`HOLDINGS`, `RISK`) against the SEC holdings report, filing index, derivative disclosures and Meridian Lab 13. I recalculated the common-stock exposure at 0.219255% of the modeled portfolio and compared it with the 8% issuer limit. I recorded `corrected_open` because the comparison leaves indirect exposure and the application of Meridian's rules to ETF holdings unresolved. ChatGPT guided the check and assisted with my assessment and write-up. The original Purdue response, saved dispositions and financial recommendations are preserved. [My source-verification record](finding-3-source-verification.md)
 
 ## Locked Changed-Input Record
 
