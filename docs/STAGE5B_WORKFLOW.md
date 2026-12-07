@@ -29,23 +29,25 @@ The local migration to `.git` is verified. `main` retains the five original comm
 
 Use a **separate clone** of the course repository. Preserve the remote tip as the first merge parent and the exact Capstone tip as the second. Read the committed Capstone tree under `Capstone Project/`. This preserves original commit IDs on both sides and confines Capstone's README, app, tests and evidence to the folder. A local rehearsal verified the approach with a root README, Project 2 README and an existing folder placeholder. The actual remote merge has not been attempted.
 
-### 1. Prepare the source commit
+### 1. Check the source history
 
-From the standalone local Capstone root in macOS Terminal, review and commit only the workflow, scanner and README update. Credentials, `.env`, virtual environments, `Reference/`, caches and raw working copies stay outside the committed tree. The curated evidence and known-answer outputs remain tracked for course verification.
+From the standalone local Capstone root in macOS Terminal:
 
 ```sh
-(
-  set -eu
-  git status --short --branch
-  git add -- README.md docs/STAGE5B_WORKFLOW.md scripts/check_capstone_publication.py
-  git diff --cached --check
-  git diff --cached --stat
-  git commit -m "Document Capstone import and publication checks"
-  python3.12 -B scripts/check_capstone_publication.py HEAD
-)
+git status --short --branch
+python3.12 -B scripts/check_capstone_publication.py HEAD
 ```
 
-Stop on a failed check. Do not use a broad add or force-add an ignored file. Scan again after any additional source commit.
+The scanner's first version self-flagged the literal it used to recognize a synthetic test fixture. The fix handles that string only in the exact historical scanner blob and the existing test fixture, and still scans all other content and any configured key. Commit `933998e` remains in history. If the scanner fix and workflow update are still local edits, stage only those two files and commit them in ordinary Terminal before preparing the import. The managed environment could not write the local Git index.
+
+```sh
+git add -- scripts/check_capstone_publication.py docs/STAGE5B_WORKFLOW.md
+git diff --cached --check &&
+git commit -m "Fix publication scan and preserve existing Capstone placeholder" &&
+python3.12 -B scripts/check_capstone_publication.py HEAD
+```
+
+Stop on a failed check. Keep credentials, `.env`, virtual environments, `Reference/`, caches and disposable copies outside the committed tree. Review the curated evidence for public release separately.
 
 ### 2. Clone and prepare the two-parent import locally
 
@@ -68,6 +70,24 @@ Run from the standalone Capstone directory. This fetches from GitHub and the loc
   git log -5 --oneline origin/main -- 'Capstone Project' README.md project2 'Project 2'
   test "$(git cat-file -t 'origin/main:Capstone Project')" = tree
   git switch -c capstone-import-review origin/main
+  published_base="$(git rev-parse HEAD)"
+  placeholder='Capstone Project/README.md'
+  preserved='Capstone Project/docs/course-folder-placeholder-README.md'
+  if git cat-file -e "HEAD:$placeholder" 2>/dev/null; then
+    test "$(git cat-file -t "HEAD:$placeholder")" = blob
+    placeholder_blob="$(git rev-parse "HEAD:$placeholder")"
+    if test "$placeholder_blob" != "${CAPSTONE_PLACEHOLDER_SHA:-}"; then
+      printf 'STOP: inspect the existing Capstone README. Its blob is %s.\n' "$placeholder_blob"
+      exit 1
+    fi
+    test ! -e "$preserved"
+    test ! -L "$preserved"
+    mkdir -p 'Capstone Project/docs'
+    git mv -- "$placeholder" "$preserved"
+    test "$(git rev-parse ":$preserved")" = "$placeholder_blob"
+    git commit -m "Preserve reviewed course Capstone folder placeholder"
+    git diff --exit-code "$published_base" HEAD -- . ":(exclude,top)$placeholder" ":(exclude,top)$preserved"
+  fi
   remote_base="$(git rev-parse HEAD)"
   git fetch --no-tags "$source_root" refs/heads/main:refs/capstone-source/main
   test "$(git rev-parse refs/capstone-source/main)" = "$source_tip"
@@ -82,17 +102,18 @@ Run from the standalone Capstone directory. This fetches from GitHub and the loc
   test "$(git rev-parse HEAD^2)" = "$source_tip"
   test -z "$(git diff --name-only "$remote_base" HEAD -- . ':(exclude,top)Capstone Project/**')"
   test -z "$(git diff --name-only --diff-filter=CDMRTUXB "$remote_base" HEAD)"
+  git merge-base --is-ancestor "$published_base" HEAD
   git merge-base --is-ancestor "$remote_base" HEAD
   git merge-base --is-ancestor "$source_tip" HEAD
   git status --short --branch
 )
 ```
 
-If the directory check fails, inspect the branch and the folder's exact spelling. If the folder exists but includes paths that collide, including a placeholder README, stop. The prefix read refuses an overlapping tracked path. Inspect the actual files and decide with the owner how to preserve both. In the disposable clone, `git merge --abort` cancels a failed import. Avoid a forced overlay or destructive cleanup. A disjoint placeholder such as `.gitkeep` can remain intact.
+If the directory check fails, inspect the branch and exact folder spelling. If the block reports an existing README, inspect it in the printed review clone with `git show 'origin/main:Capstone Project/README.md'`. If you personally confirm it is only your disposable folder placeholder and contains no private information or credentials, rerun the block from the standalone Capstone root after setting `export CAPSTONE_PLACEHOLDER_SHA='<the exact blob reported by STOP>'`. Use the SHA from the inspected file. The fresh clone moves those exact bytes to `Capstone Project/docs/course-folder-placeholder-README.md` in a separate local commit and then imports the real README. If the old README contains substantive material or the blob has changed, stop and review it. For any other overlapping path, the prefix read refuses to overwrite the tracked path. In that disposable clone, `git merge --abort` cancels a failed import. A disjoint placeholder such as `.gitkeep` can stay in place.
 
 ### Review checkpoint
 
-In the printed clone, inspect `git diff origin/main...HEAD --stat`, `git log --graph --oneline --all`, and `git status --short --branch`. Confirm all changes relative to the remote base are additions under the intended folder, existing READMEs stayed intact, and no confidential data is included. The committed [validation and AI-use record](validation-and-ai-use.md) remains in that folder. Final Capstone submissions such as the decision memo and supporting videos still follow the course checklist. **Stop here for review.**
+In the printed clone, inspect `git diff origin/main...HEAD --stat`, `git log --graph --oneline --all`, and `git status --short --branch`. Confirm all changes relative to the published base are under the intended folder. The only allowed change to an existing path is the reviewed Capstone README placeholder, preserved byte-for-byte under its archive name. Verify root and previous-project READMEs stayed intact and no confidential data is included. The committed [validation and AI-use record](validation-and-ai-use.md) remains in that folder. Final Capstone submissions such as the decision memo and supporting videos still follow the course checklist. **Stop here for review.**
 
 ## Stop here for the student-authored prediction
 

@@ -20,6 +20,9 @@ CREDENTIAL = re.compile(
 ASSIGNMENT = re.compile(
     r"""(?im)^\s*["']?(?:[A-Za-z0-9_-]*[_-])?(?:api[_-]?key|access[_-]?token|auth[_-]?token|client[_-]?secret|password)["']?\s*[:=]\s*["'][A-Za-z0-9._~+/-]{12,}["']"""
 )
+# This exact older blob contains the fixture-mask string in its own source.
+ORIGINAL_SCANNER_BLOB = "f406e6aff2d748784627f63bd82620fef6e2ee27"
+FIXTURE_BEARER = "Bearer " + "fixture-placeholder"
 
 
 def git(*args):
@@ -79,8 +82,11 @@ def main():
                 findings.append((commit, path, "configured key"))
                 continue
             text = raw.decode("utf-8", errors="replace")
+            if path == "tests/test_evidence_review.py" or (
+                path == "scripts/check_capstone_publication.py" and oid == ORIGINAL_SCANNER_BLOB
+            ):
+                text = text.replace(FIXTURE_BEARER, "Bearer <synthetic>")
             if path == "tests/test_evidence_review.py":
-                text = text.replace("Bearer fixture-placeholder", "Bearer <synthetic>")
                 text = text.replace('"GENAI_API_KEY": "fixture-placeholder"', '"GENAI_API_KEY": ""')
             if CREDENTIAL.search(text) or ASSIGNMENT.search(text):
                 findings.append((commit, path, "credential pattern"))
