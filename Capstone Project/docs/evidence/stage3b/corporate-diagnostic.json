@@ -1,0 +1,51 @@
+{
+  "decision_cutoff": "2026-10-05",
+  "measurement": "Conditional diagnostic only; no fair-value estimate or approved parameter change",
+  "historical_v3_wacc": 0.07,
+  "historical_v3_terminal_growth": 0.025,
+  "historical_component_calculation": {
+    "cost_of_equity": 0.0685,
+    "pretax_cost_of_debt": 0.045,
+    "after_tax_cost_of_debt": 0.033975,
+    "equity_weight": 0.95,
+    "debt_weight": 0.05,
+    "wacc": 0.06677375
+  },
+  "proposed_wacc_diagnostic": {
+    "cost_of_equity": 0.0842,
+    "pretax_cost_of_debt": 0.0571,
+    "after_tax_cost_of_debt": 0.043110499999999996,
+    "equity_weight": 0.9385505171188783,
+    "debt_weight": 0.061449482881121696,
+    "wacc": 0.08167507147315616
+  },
+  "proposed_wacc_inputs": {
+    "risk_free_rate": 0.0567,
+    "equity_risk_premium": 0.05,
+    "equity_beta": 0.55,
+    "interest_tax_rate": 0.245
+  },
+  "approval_status": "pending_student_approval",
+  "wacc_sources_with_unverified_availability": [
+    "h15_dgs20",
+    "wmt_oct5_close"
+  ],
+  "capital_structure_proxy_usd_millions": {
+    "equity": 833598.71754187,
+    "debt_including_finance_leases": 54578
+  },
+  "bridge_reference_usd_millions": {
+    "reported_cash": 11529,
+    "borrowing_value_proxy_excluding_finance_leases": 47746,
+    "finance_lease_liabilities": 6832,
+    "noncontrolling_interest_book": 6268,
+    "redeemable_noncontrolling_interest_book": 293,
+    "certain_investments_marked_fair_value": 4867
+  },
+  "terminal_growth_sensitivity": [
+    0.015,
+    0.025,
+    0.03
+  ],
+  "historical_vt_wmt_weight": 0.004216447470384359
+}

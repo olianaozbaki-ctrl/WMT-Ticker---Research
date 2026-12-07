@@ -1,0 +1,25 @@
+test_frozen_candidate_and_bridge (test_evidence.CorporateConfigTests.test_frozen_candidate_and_bridge) ... ok
+test_future_observation_with_unknown_availability_is_rejected (test_evidence.CorporateConfigTests.test_future_observation_with_unknown_availability_is_rejected) ... ok
+test_inconsistent_source_units (test_evidence.CorporateConfigTests.test_inconsistent_source_units) ... ok
+test_known_post_cutoff_publication_blocks_calculation (test_evidence.CorporateConfigTests.test_known_post_cutoff_publication_blocks_calculation) ... ok
+test_kroll_treasury_maturity_pairing (test_evidence.CorporateConfigTests.test_kroll_treasury_maturity_pairing) ... ok
+test_missing_input (test_evidence.CorporateConfigTests.test_missing_input) ... ok
+test_proposal_cannot_be_labeled_approved (test_evidence.CorporateConfigTests.test_proposal_cannot_be_labeled_approved) ... ok
+test_cutoff_uses_availability_while_allowing_later_retrieval (test_evidence.HistoricalHoldingsTests.test_cutoff_uses_availability_while_allowing_later_retrieval) ... ok
+test_filed_weight_reconciles (test_evidence.HistoricalHoldingsTests.test_filed_weight_reconciles) ... ok
+test_missing_availability_is_rejected (test_evidence.HistoricalHoldingsTests.test_missing_availability_is_rejected) ... ok
+test_missing_market_value_is_rejected (test_evidence.HistoricalHoldingsTests.test_missing_market_value_is_rejected) ... ok
+test_retrieval_before_publication_is_rejected (test_evidence.HistoricalHoldingsTests.test_retrieval_before_publication_is_rejected) ... ok
+test_unit_mismatch_is_rejected (test_evidence.HistoricalHoldingsTests.test_unit_mismatch_is_rejected) ... ok
+test_weight_must_reconcile (test_evidence.HistoricalHoldingsTests.test_weight_must_reconcile) ... ok
+test_wrong_fund_is_rejected (test_evidence.HistoricalHoldingsTests.test_wrong_fund_is_rejected) ... ok
+test_bad_rates_and_weights (test_evidence.WaccTests.test_bad_rates_and_weights) ... ok
+test_discount_rate_boundary (test_evidence.WaccTests.test_discount_rate_boundary) ... ok
+test_hand_calculated_wacc (test_evidence.WaccTests.test_hand_calculated_wacc) ... ok
+test_historical_components_known_answer (test_evidence.WaccTests.test_historical_components_known_answer) ... ok
+test_zero_debt_is_supported (test_evidence.WaccTests.test_zero_debt_is_supported) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.003s
+
+OK

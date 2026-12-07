@@ -1,0 +1,156 @@
+{
+  "assumptions": {
+    "decision_cutoff": "2026-10-05",
+    "broad_equity_shock": -0.25,
+    "paper_review_trigger": -0.1,
+    "max_holdings_age_days": 90,
+    "approval_status": "provisional_unapproved"
+  },
+  "corporate": {
+    "issuer": "WMT",
+    "unit": "USD_per_basic_share",
+    "decision_cutoff": "2026-10-05",
+    "historical_evidence_available_by": "2026-08-28",
+    "historical_wacc": 0.07,
+    "terminal_growth": 0.025,
+    "proposed_wacc": 0.08167507147315616,
+    "proposed_wacc_approval": "pending_student_approval",
+    "proposed_wacc_unknown_release_vintages": [
+      "h15_dgs20",
+      "wmt_oct5_close"
+    ],
+    "scenarios": {
+      "base": {
+        "historical_per_share": 36.780427283026654,
+        "proposed_wacc_per_share": 27.954632109949223,
+        "basic_shares_millions": 7933.746241,
+        "accounting_pass": true,
+        "dcf_pass": true,
+        "model_financing_feasible": true
+      },
+      "downside": {
+        "historical_per_share": 32.39583875660813,
+        "proposed_wacc_per_share": 24.456112804111598,
+        "basic_shares_millions": 7933.746241,
+        "accounting_pass": true,
+        "dcf_pass": true,
+        "model_financing_feasible": true
+      },
+      "upside": {
+        "historical_per_share": 43.99993356819217,
+        "proposed_wacc_per_share": 33.76632083299874,
+        "basic_shares_millions": 7933.746241,
+        "accounting_pass": true,
+        "dcf_pass": true,
+        "model_financing_feasible": true
+      }
+    }
+  },
+  "walmart_repricing": -0.11920983116044215,
+  "holdings": {
+    "fund_series_id": "S000022482",
+    "fund_name": "Vanguard Total World Stock Index Fund",
+    "etf_class_id": "C000065038",
+    "fund_ticker": "VT",
+    "holding_ticker": "WMT",
+    "holding_name": "Walmart Inc.",
+    "observation_date": "2026-07-31",
+    "public_availability_date": "2026-09-28",
+    "retrieval_date": "2026-12-06",
+    "retrieval_date_basis": "UTC calendar date of Stage 3B source review",
+    "holding_shares": {
+      "value": 3711663,
+      "unit": "shares"
+    },
+    "holding_market_value": {
+      "value": 412737,
+      "unit": "USD_thousands"
+    },
+    "fund_net_assets": {
+      "value": 97887381,
+      "unit": "USD_thousands"
+    },
+    "calculated_weight": {
+      "value": 0.004216447470384359,
+      "unit": "decimal_weight"
+    },
+    "source_url": "https://www.sec.gov/Archives/edgar/data/857489/000085748926000275/vg_totalworldsckindx.htm",
+    "filing_index_url": "https://www.sec.gov/Archives/edgar/data/857489/000085748926000275/0000857489-26-000275-index.htm",
+    "scope": "Reported common-equity position divided by net assets of the shared fund series. This covers the historical snapshot and excludes indirect index-derivative exposure."
+  },
+  "holdings_age_days": 66,
+  "portfolio_case_value_usd": 100000000.0,
+  "portfolios": [
+    {
+      "name": "Equal weight",
+      "kind": "baseline",
+      "weights": {
+        "BIL": 0.25,
+        "IEF": 0.25,
+        "LQD": 0.25,
+        "VT": 0.25
+      },
+      "broad_equity_return": -0.0625,
+      "walmart_exposure": 0.0010541118675960897,
+      "walmart_exposure_usd": 105411.18675960897,
+      "isolated_walmart_return": -0.0001256604977603482,
+      "isolated_walmart_loss_usd": 12566.049776034819,
+      "incremental_walmart_return": -9.424537332026114e-05,
+      "incremental_walmart_loss_usd": 9424.537332026113,
+      "combined_return": -0.06259424537332026,
+      "combined_loss_usd": 6259424.537332025
+    },
+    {
+      "name": "60/40 benchmark",
+      "kind": "baseline",
+      "weights": {
+        "BIL": 0.0,
+        "IEF": 0.0,
+        "LQD": 0.4,
+        "VT": 0.6
+      },
+      "broad_equity_return": -0.15,
+      "walmart_exposure": 0.0025298684822306155,
+      "walmart_exposure_usd": 252986.84822306153,
+      "isolated_walmart_return": -0.0003015851946248357,
+      "isolated_walmart_loss_usd": 30158.51946248357,
+      "incremental_walmart_return": -0.0002261888959686268,
+      "incremental_walmart_loss_usd": 22618.88959686268,
+      "combined_return": -0.15022618889596862,
+      "combined_loss_usd": 15022618.88959686
+    },
+    {
+      "name": "Constrained minimum volatility",
+      "kind": "provisional_model_portfolio",
+      "weights": {
+        "BIL": 0.48,
+        "IEF": 0.0,
+        "LQD": 0.0,
+        "VT": 0.52
+      },
+      "broad_equity_return": -0.13,
+      "walmart_exposure": 0.0021925526845998668,
+      "walmart_exposure_usd": 219255.26845998666,
+      "isolated_walmart_return": -0.00026137383534152427,
+      "isolated_walmart_loss_usd": 26137.38353415243,
+      "incremental_walmart_return": -0.0001960303765061432,
+      "incremental_walmart_loss_usd": 19603.03765061432,
+      "combined_return": -0.13019603037650615,
+      "combined_loss_usd": 13019603.037650615
+    }
+  ],
+  "evidence_issues": [],
+  "limitations": [
+    "The broad shock, review trigger, and maximum age are provisional analytical assumptions, outside Meridian's mandate.",
+    "Walmart scenario values are comparative DCF diagnostics in USD per basic share. The proposed WACC changes discounting only and its market-vintage and economic assumptions remain unresolved.",
+    "The historical VT weight uses the shared fund's reported common-equity position. It omits changes after the observation date, derivative look-through, and exposure through other ETFs.",
+    "This is an instantaneous, equity-only scenario. BIL, IEF and LQD have zero scenario price shock. It does not estimate probability, annual loss, transaction costs or correlations under stress.",
+    "Meridian's archived adjusted prices were retrieved after the committee cutoff. The exercise does not establish full mandate compliance, realized return, liquidity, or a funded allocation range."
+  ],
+  "risk_review_status": "REVIEW_REQUIRED",
+  "risk_review_rationale": "The modeled portfolio meets or exceeds the provisional paper-review loss trigger.",
+  "standalone_meridian_disposition": "HOLD",
+  "financial_recommendation": "HOLD funded deployment",
+  "system_use_recommendation": "REVISE before decision-use approval",
+  "financial_rationale": "The exercise supports paper review only. Actual starting holdings, execution costs, liquidity, and mandate interpretations are still unresolved."
+}

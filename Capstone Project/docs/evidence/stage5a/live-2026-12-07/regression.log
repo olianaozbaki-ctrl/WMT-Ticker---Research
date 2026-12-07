@@ -1,0 +1,125 @@
+test_app_executes_and_dashboard_controls_are_usable (test_app.StreamlitAppTests.test_app_executes_and_dashboard_controls_are_usable) ... <project root>/.venv/lib/python3.12/site-packages/streamlit/elements/arrow_altair.py:1531: AltairDeprecationWarning:
+Deprecated since `altair=5.5.0`. Use altair.theme instead.
+Most cases require only the following change:
+
+    # Deprecated
+    alt.themes.enable('quartz')
+
+    # Updated
+    alt.theme.enable('quartz')
+
+If your code registers a theme, make the following change:
+
+    # Deprecated
+    def custom_theme():
+        return {'height': 400, 'width': 700}
+    alt.themes.register('theme_name', custom_theme)
+    alt.themes.enable('theme_name')
+
+    # Updated
+    @alt.theme.register('theme_name', enable=True)
+    def custom_theme():
+        return alt.theme.ThemeConfig(
+            {'height': 400, 'width': 700}
+        )
+
+See the updated User Guide for further details:
+    https://altair-viz.github.io/user_guide/api.html#theme
+    https://altair-viz.github.io/user_guide/customization.html#chart-themes
+  with alt.themes.enable("none") if alt.themes.active == "default" else nullcontext():  # type: ignore[attr-defined,unused-ignore]
+ok
+test_expected_return (test_calculations.CalculationKnownAnswers.test_expected_return) ... ok
+test_illustrative_cost_sensitivity_is_monotonic (test_calculations.CalculationKnownAnswers.test_illustrative_cost_sensitivity_is_monotonic) ... ok
+test_negative_variance_is_rejected (test_calculations.CalculationKnownAnswers.test_negative_variance_is_rejected) ... ok
+test_one_way_turnover (test_calculations.CalculationKnownAnswers.test_one_way_turnover) ... ok
+test_transaction_cost_in_basis_points (test_calculations.CalculationKnownAnswers.test_transaction_cost_in_basis_points) ... ok
+test_volatility_includes_covariance (test_calculations.CalculationKnownAnswers.test_volatility_includes_covariance) ... ok
+test_weight_total (test_calculations.CalculationKnownAnswers.test_weight_total) ... ok
+test_cpi_methodology_approval_remains_unresolved (test_config.MandateConfigurationTests.test_cpi_methodology_approval_remains_unresolved) ... ok
+test_executed_cpi_methodology_and_dates_are_explicit (test_config.MandateConfigurationTests.test_executed_cpi_methodology_and_dates_are_explicit) ... ok
+test_hypothetical_start_is_labeled_and_balanced (test_config.MandateConfigurationTests.test_hypothetical_start_is_labeled_and_balanced) ... ok
+test_illustrative_cost_has_declared_sensitivity (test_config.MandateConfigurationTests.test_illustrative_cost_has_declared_sensitivity) ... ok
+test_phase_1_configuration_loads (test_config.MandateConfigurationTests.test_phase_1_configuration_loads) ... ok
+test_reserve_classification_is_explicit (test_config.MandateConfigurationTests.test_reserve_classification_is_explicit) ... ok
+test_reserve_minimum_must_reconcile_to_cash_need (test_config.MandateConfigurationTests.test_reserve_minimum_must_reconcile_to_cash_need) ... ok
+test_s9_remains_unresolved_and_outside_hard_constraints (test_config.MandateConfigurationTests.test_s9_remains_unresolved_and_outside_hard_constraints) ... ok
+test_cpi_csv_must_match_published_values (test_data.MarketDataIntegrityTests.test_cpi_csv_must_match_published_values) ... ok
+test_cpi_loader_rejects_post_decision_vintage_or_availability (test_data.MarketDataIntegrityTests.test_cpi_loader_rejects_post_decision_vintage_or_availability) ... ok
+test_cpi_pair_is_point_in_time_verified_and_matches_bls_release (test_data.MarketDataIntegrityTests.test_cpi_pair_is_point_in_time_verified_and_matches_bls_release) ... ok
+test_decision_boundary_excludes_future_market_prices (test_data.MarketDataIntegrityTests.test_decision_boundary_excludes_future_market_prices) ... ok
+test_estimates_use_sixty_monthly_returns (test_data.MarketDataIntegrityTests.test_estimates_use_sixty_monthly_returns) ... ok
+test_frozen_price_panel_is_complete_and_dated (test_data.MarketDataIntegrityTests.test_frozen_price_panel_is_complete_and_dated) ... ok
+test_legacy_current_cpi_snapshot_is_not_used_for_pit_target (test_data.MarketDataIntegrityTests.test_legacy_current_cpi_snapshot_is_not_used_for_pit_target) ... ok
+test_missing_price_is_rejected (test_data.MarketDataIntegrityTests.test_missing_price_is_rejected) ... ok
+test_provenance_reconciles_to_price_panel (test_data.MarketDataIntegrityTests.test_provenance_reconciles_to_price_panel) ... ok
+test_configured_return_spread_controls_decision_report_labels (test_decision_support.DecisionSupportTests.test_configured_return_spread_controls_decision_report_labels) ... ok
+test_cpi_after_decision_date_blocks_point_in_time_readiness (test_decision_support.DecisionSupportTests.test_cpi_after_decision_date_blocks_point_in_time_readiness) ... ok
+test_framework_returns_all_four_defined_outcomes (test_decision_support.DecisionSupportTests.test_framework_returns_all_four_defined_outcomes) ... ok
+test_generated_decision_artifacts_are_present_and_consistent (test_decision_support.DecisionSupportTests.test_generated_decision_artifacts_are_present_and_consistent) ... ok
+test_range_is_envelope_not_authorization_and_shows_window_shift (test_decision_support.DecisionSupportTests.test_range_is_envelope_not_authorization_and_shows_window_shift) ... ok
+test_report_includes_evidence_triggers_and_no_automatic_s9_breach (test_decision_support.DecisionSupportTests.test_report_includes_evidence_triggers_and_no_automatic_s9_breach) ... ok
+test_verified_bls_cpi_is_admissible_but_not_claimed_as_alfred (test_decision_support.DecisionSupportTests.test_verified_bls_cpi_is_admissible_but_not_claimed_as_alfred) ... ok
+test_changed_packet_and_underlying_evidence_failure (test_evidence_review.AnalystWorkflowTests.test_changed_packet_and_underlying_evidence_failure) ... ok
+test_disposition_requires_verification_note (test_evidence_review.AnalystWorkflowTests.test_disposition_requires_verification_note) ... ok
+test_exact_prompt_and_manual_response_are_preserved (test_evidence_review.AnalystWorkflowTests.test_exact_prompt_and_manual_response_are_preserved) ... ok
+test_manual_fallback_requires_reason_and_model (test_evidence_review.AnalystWorkflowTests.test_manual_fallback_requires_reason_and_model) ... ok
+test_streamlit_manual_workflow_with_mocked_response (test_evidence_review.AnalystWorkflowTests.test_streamlit_manual_workflow_with_mocked_response) ... ok
+test_unreviewed_open_material_and_correction_gate (test_evidence_review.AnalystWorkflowTests.test_unreviewed_open_material_and_correction_gate) ... ok
+test_authentication_rate_limit_and_redirect_errors (test_evidence_review.PurdueTransportMockTests.test_authentication_rate_limit_and_redirect_errors) ... ok
+test_missing_credentials_and_invalid_backend_make_no_request (test_evidence_review.PurdueTransportMockTests.test_missing_credentials_and_invalid_backend_make_no_request) ... ok
+test_null_invalid_and_incomplete_envelopes (test_evidence_review.PurdueTransportMockTests.test_null_invalid_and_incomplete_envelopes) ... ok
+test_ollama_request_uses_format_field (test_evidence_review.PurdueTransportMockTests.test_ollama_request_uses_format_field) ... ok
+test_oversized_envelope (test_evidence_review.PurdueTransportMockTests.test_oversized_envelope) ... ok
+test_response_that_echoes_key_is_discarded (test_evidence_review.PurdueTransportMockTests.test_response_that_echoes_key_is_discarded) ... ok
+test_timeout_does_not_repeat_exception_contents (test_evidence_review.PurdueTransportMockTests.test_timeout_does_not_repeat_exception_contents) ... ok
+test_vllm_request_is_bounded_and_api_response_is_preserved (test_evidence_review.PurdueTransportMockTests.test_vllm_request_is_bounded_and_api_response_is_preserved) ... ok
+test_all_required_evidence_is_included (test_evidence_review.ResponseValidationTests.test_all_required_evidence_is_included) ... ok
+test_json_escaped_credential_is_discarded_before_export (test_evidence_review.ResponseValidationTests.test_json_escaped_credential_is_discarded_before_export) ... ok
+test_missing_and_oversized_responses (test_evidence_review.ResponseValidationTests.test_missing_and_oversized_responses) ... ok
+test_rejects_invalid_shape_duplicate_keys_and_invalid_severity (test_evidence_review.ResponseValidationTests.test_rejects_invalid_shape_duplicate_keys_and_invalid_severity) ... ok
+test_rejects_numbers_links_and_invalid_text_in_narrative (test_evidence_review.ResponseValidationTests.test_rejects_numbers_links_and_invalid_text_in_narrative) ... ok
+test_unknown_repeated_and_missing_evidence_ids_are_rejected (test_evidence_review.ResponseValidationTests.test_unknown_repeated_and_missing_evidence_ids_are_rejected) ... ok
+test_broad_shock_is_not_applied_twice (test_integrated_review.EquityStressKnownAnswerTests.test_broad_shock_is_not_applied_twice) ... ok
+test_zero_exposure (test_integrated_review.EquityStressKnownAnswerTests.test_zero_exposure) ... ok
+test_corporate_cutoff_and_units_must_match (test_integrated_review.IntegratedReviewTests.test_corporate_cutoff_and_units_must_match) ... ok
+test_failed_corporate_financing_control_blocks_review (test_integrated_review.IntegratedReviewTests.test_failed_corporate_financing_control_blocks_review) ... ok
+test_holdings_age_limit_includes_boundary (test_integrated_review.IntegratedReviewTests.test_holdings_age_limit_includes_boundary) ... ok
+test_inconsistent_portfolio_date_or_fund_weights_prevents_clearance (test_integrated_review.IntegratedReviewTests.test_inconsistent_portfolio_date_or_fund_weights_prevents_clearance) ... ok
+test_missing_corporate_or_holdings_blocks_review (test_integrated_review.IntegratedReviewTests.test_missing_corporate_or_holdings_blocks_review) ... ok
+test_nonpositive_or_inconsistent_valuation_blocks_review (test_integrated_review.IntegratedReviewTests.test_nonpositive_or_inconsistent_valuation_blocks_review) ... ok
+test_post_cutoff_or_unknown_holdings_availability_blocks_review (test_integrated_review.IntegratedReviewTests.test_post_cutoff_or_unknown_holdings_availability_blocks_review) ... ok
+test_v3_to_meridian_known_answer_and_shared_export (test_integrated_review.IntegratedReviewTests.test_v3_to_meridian_known_answer_and_shared_export) ... ok
+test_within_trigger_does_not_authorize_funding (test_integrated_review.IntegratedReviewTests.test_within_trigger_does_not_authorize_funding) ... ok
+test_common_spreads_are_formatted_without_hardcoding (test_labels.ReportingLabelTests.test_common_spreads_are_formatted_without_hardcoding) ... ok
+test_complete_synthetic_case_is_model_feasible (test_mandate.MandateKnownAnswers.test_complete_synthetic_case_is_model_feasible) ... ok
+test_every_documented_rule_returns_a_verdict (test_mandate.MandateKnownAnswers.test_every_documented_rule_returns_a_verdict) ... ok
+test_failures_are_rule_specific (test_mandate.MandateKnownAnswers.test_failures_are_rule_specific) ... ok
+test_missing_current_weights_blocks_turnover_and_objective (test_mandate.MandateKnownAnswers.test_missing_current_weights_blocks_turnover_and_objective) ... ok
+test_return_objective_label_uses_configured_spread (test_mandate.MandateKnownAnswers.test_return_objective_label_uses_configured_spread) ... ok
+test_turnover_above_25_percent_fails (test_mandate.MandateKnownAnswers.test_turnover_above_25_percent_fails) ... ok
+test_unknown_reserve_eligibility_is_not_a_pass (test_mandate.MandateKnownAnswers.test_unknown_reserve_eligibility_is_not_a_pass) ... ok
+test_feasible_case_meets_return_and_reserve (test_optimizer.OptimizerTests.test_feasible_case_meets_return_and_reserve) ... ok
+test_infeasible_case_is_explicit (test_optimizer.OptimizerTests.test_infeasible_case_is_explicit) ... ok
+test_maximum_return_respects_turnover_boundary (test_optimizer.OptimizerTests.test_maximum_return_respects_turnover_boundary) ... ok
+test_turnover_constraint_without_holdings_is_rejected (test_optimizer.OptimizerTests.test_turnover_constraint_without_holdings_is_rejected) ... ok
+test_baseline_calculations_reconcile (test_phase2.Phase2IntegrationTests.test_baseline_calculations_reconcile) ... ok
+test_corrected_output_paths_and_precision_evidence_exist (test_phase2.Phase2IntegrationTests.test_corrected_output_paths_and_precision_evidence_exist) ... ok
+test_hypothetical_turnover_cap_is_visible_and_infeasible (test_phase2.Phase2IntegrationTests.test_hypothetical_turnover_cap_is_visible_and_infeasible) ... ok
+test_optimizer_output_meets_enforced_model_constraints (test_phase2.Phase2IntegrationTests.test_optimizer_output_meets_enforced_model_constraints) ... ok
+test_three_portfolios_are_constructed (test_phase2.Phase2IntegrationTests.test_three_portfolios_are_constructed) ... ok
+test_unknown_evidence_is_not_reported_as_compliance (test_phase2.Phase2IntegrationTests.test_unknown_evidence_is_not_reported_as_compliance) ... ok
+test_future_availability_is_excluded (test_signals.DGS10SignalTests.test_future_availability_is_excluded) ... ok
+test_selects_latest_observation_available_by_decision_date (test_signals.DGS10SignalTests.test_selects_latest_observation_available_by_decision_date) ... ok
+test_unavailable_observation_returns_safe_status (test_signals.DGS10SignalTests.test_unavailable_observation_returns_safe_status) ... ok
+test_correlation_stress_is_psd_and_preserves_covariance_validation (test_stress.StressTests.test_correlation_stress_is_psd_and_preserves_covariance_validation) ... ok
+test_cpi_hurdle_uses_bls_vintage_available_before_decision (test_stress.StressTests.test_cpi_hurdle_uses_bls_vintage_available_before_decision) ... ok
+test_infeasibility_is_stop_not_relaxation (test_stress.StressTests.test_infeasibility_is_stop_not_relaxation) ... ok
+test_invalid_covariance_is_still_rejected (test_stress.StressTests.test_invalid_covariance_is_still_rejected) ... ok
+test_matrix_covers_required_scenario_families (test_stress.StressTests.test_matrix_covers_required_scenario_families) ... ok
+test_signal_and_market_dates_share_decision_boundary (test_stress.StressTests.test_signal_and_market_dates_share_decision_boundary) ... ok
+test_volatility_stress_is_valid_and_higher (test_stress.StressTests.test_volatility_stress_is_valid_and_higher) ... ok
+
+----------------------------------------------------------------------
+Ran 91 tests in 51.321s
+
+OK

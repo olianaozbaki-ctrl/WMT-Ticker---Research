@@ -1,0 +1,12 @@
+Project 1 archive match after timestamp, interpreter spelling and trailing whitespace normalization: True
+Cold-run command exits: ['0', '0', '0', '0', '0', '0', '0']
+phase2_results.json: byte match=False, actual SHA-256=360be36e9f0e3af713569c558df76322dc18eac17d7b5bd3d07301228482e418
+Archived {'weights': {'BIL': 0.48, 'IEF': 0.0, 'LQD': 0.0, 'VT': 0.52}, 'annual_expected_return': 0.07501678637645293, 'net_expected_return': 0.07451678637645293, 'annual_volatility': 0.07824228378869505, 'status': 'PROVISIONAL_FEASIBLE'}
+Archived {'market_data_as_of': '2026-09-30', 'monthly_return_observations': 59, 'provisional_after_cost_hurdle': 0.07396547892436486}
+Actual {'weights': {'BIL': 0.48, 'IEF': 0.0, 'LQD': 0.0, 'VT': 0.52}, 'annual_expected_return': 0.07501678637645293, 'net_expected_return': 0.07451678637645293, 'annual_volatility': 0.07824228378869505, 'status': 'PROVISIONAL_FEASIBLE'}
+Actual {'market_data_as_of': '2026-09-30', 'monthly_return_observations': 59, 'provisional_after_cost_hurdle': 0.07396547892436486}
+phase2_results.md: byte match=False, actual SHA-256=ec9c383740c22de1d94f7066c4347b687634c756b8bafb8b222133d452ecbef2
+phase4a_decision_support.json: byte match=False, actual SHA-256=2dbfa8d79d3adec9cf2d58d911684c755c46ac38f0044f17ae151984f0d7f5f6
+phase4a_decision_support.md: byte match=False, actual SHA-256=cdcad3a7ce197971f702fd78ca8ad159cc6bb36c8832d408257d3d92bc5e7fac
+Archived - Model-generated disposition: **HOLD**
+Actual - Model-generated disposition: **HOLD**

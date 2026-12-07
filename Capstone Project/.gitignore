@@ -1,0 +1,77 @@
+# Original inputs and local reproduction copies
+/Reference/
+/.disposable/
+/working-copies/
+/fin439-baseline-*/
+/stage3-run-*/
+/.reproduction/
+
+# Python and local environments
+.venv*/
+.conda*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Local settings and credentials
+.env*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+.aws/
+.ssh/
+credentials*
+secrets/
+secrets.*
+api_key*
+api-key*
+local_settings.py
+
+# Operating system, editor and temporary files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.tmp
+*.bak
+*~
+/corporate/walmart/Walmart_Project1_Cold_Run.log
+
+# Local Stage 1 diagnostics outside the curated evidence set
+/docs/CAPSTONE_BASELINE_LOGS/*
+!/docs/CAPSTONE_BASELINE_LOGS/preparation.log
+!/docs/CAPSTONE_BASELINE_LOGS/project1-cold-run.log
+!/docs/CAPSTONE_BASELINE_LOGS/project2-tests.log
+!/docs/CAPSTONE_BASELINE_LOGS/project2-generate.log
+!/docs/CAPSTONE_BASELINE_LOGS/project2-install.log
+!/docs/CAPSTONE_BASELINE_LOGS/project2-streamlit-retry.log
+!/docs/CAPSTONE_BASELINE_LOGS/project2-package-versions.log
+!/docs/CAPSTONE_BASELINE_LOGS/comparison.log
+!/docs/CAPSTONE_BASELINE_LOGS/integrity.log
+!/docs/CAPSTONE_BASELINE_LOGS/reference-before.json
+!/docs/CAPSTONE_BASELINE_LOGS/reference-after.json
+!/docs/CAPSTONE_BASELINE_LOGS/disposable-before.json
+!/docs/CAPSTONE_BASELINE_LOGS/reproduced-*
+!/docs/CAPSTONE_BASELINE_LOGS/diff-*.log
+!/docs/CAPSTONE_BASELINE_LOGS/prepare.py
+!/docs/CAPSTONE_BASELINE_LOGS/compare.py
+!/docs/CAPSTONE_BASELINE_LOGS/verify_streamlit.py
+
+# Explicit local Git metadata directory
+/.capstone-git/
+
+# Analyst downloads are reviewed before promotion to submission evidence
+purdue_ai_review_record*.json
