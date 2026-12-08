@@ -8,14 +8,32 @@ The verified browser scope covers those three displays and the JSON download. Se
 
 The transfer was rehearsed in a disposable clone of the review checkout. The Stage 8A rehearsal staged exactly 20 allowlisted files under the nested Capstone folder, passed staged credential-pattern and configured-key checks, and matched the published lock, Stage 5B record and frozen artifacts. The actual review checkout was left clean. The review branch now contains the earlier transfer as `1380c0b`. The linked workflow covers the Stage 8B follow-up. [Transfer instructions](docs/STAGE8A_REVIEW_TRANSFER.md)
 
+## Stage 9B fresh-checkout verification
+
+On December 8, 2026, the student reported the following results from a new GitHub clone pinned to `185a656e537696254c1653d6d392b1dca717dad0`.
+
+| Evidence type | Student-reported result |
+|---|---|
+| Terminal setup | Pinned checkout succeeded. Dependencies installed in a new Python virtual environment, and `pip check` reported no broken requirements. |
+| Automated output comparison | The generated financial JSON matched the frozen baseline byte-for-byte. The reported SHA-256 matched the original baseline, whose recorded digest is `ac6656fe0e3c5f648e0e06efcc4ba65eb9455c73a98bfe34cfd256c27221b655`. |
+| Automated failure test | `test_post_cutoff_or_unknown_holdings_availability_blocks_review` passed from the fresh checkout. It checks that inadmissible holdings block the combined result and retain the broad-only diagnostic. |
+| Chrome observations | Streamlit launched and all three tabs rendered. The student checked scenario filtering and confirmed that the browser JSON download reproduced the frozen results. |
+| GitHub access observation | The student completed an incognito access check. Final grader permissions and the accessibility of the eventual submission package are separate checks. |
+
+These results were supplied by the student. The December 7 isolated app tests and independently checked browser download above remain separate execution evidence. [Stage 9 transfer workflow](docs/STAGE9_REVIEW_TRANSFER.md)
+
 ## Clean installation and browser launch
 
 Run this in ordinary macOS Terminal using Python 3.12. The venv and Streamlit profile are in a fresh temporary directory. The process receives an explicit environment that omits the Purdue variables and does not source `.env`. Each command after venv creation uses the new interpreter. If a command fails, stop and record its error before continuing.
 
 ```zsh
-cd "$HOME/Documents/Courses/AIFinance2026/Capstone Project"
+set -e
+capstone_verify_dir="$(mktemp -d /tmp/fin439-recording.XXXXXX)"
+git clone --branch capstone-import-review https://github.com/olianaozbaki-ctrl/WMT-Ticker---Research.git "$capstone_verify_dir/repo"
+git -C "$capstone_verify_dir/repo" checkout --detach 185a656e537696254c1653d6d392b1dca717dad0
+git -C "$capstone_verify_dir/repo" rev-parse HEAD
+cd "$capstone_verify_dir/repo/Capstone Project"
 python3.12 --version
-capstone_verify_dir="$(mktemp -d /tmp/fin439-stage8a.XXXXXX)"
 python3.12 -m venv "$capstone_verify_dir/venv"
 capstone_python="$capstone_verify_dir/venv/bin/python"
 mkdir "$capstone_verify_dir/profile" "$capstone_verify_dir/downloads"
@@ -27,12 +45,19 @@ printf 'Verification directory: %s\n' "$capstone_verify_dir"
 "$capstone_python" -c 'import sys, streamlit, numpy, scipy, requests, pyarrow; assert sys.prefix != sys.base_prefix; print(sys.executable); print(streamlit.__version__, numpy.__version__, scipy.__version__, requests.__version__, pyarrow.__version__)'
 
 env -i HOME="$capstone_verify_dir/profile" PATH=/usr/bin:/bin PYTHONPATH="$PWD/src" \
+  "$capstone_python" -B -m scripts.generate_integrated_review --output "$capstone_verify_dir/baseline.json"
+cmp "$capstone_verify_dir/baseline.json" outputs/integrated_review.json
+shasum -a 256 "$capstone_verify_dir/baseline.json" outputs/integrated_review.json
+env -i HOME="$capstone_verify_dir/profile" PATH=/usr/bin:/bin PYTHONPATH="$PWD/src" \
+  "$capstone_python" -B -m unittest discover -s tests -p test_integrated_review.py -k post_cutoff -v
+
+env -i HOME="$capstone_verify_dir/profile" PATH=/usr/bin:/bin PYTHONPATH="$PWD/src" \
   "$capstone_python" -B -m streamlit run app.py \
   --server.address 127.0.0.1 --server.port 8501 --server.headless true \
   --server.fileWatcherType poll --browser.gatherUsageStats false
 ```
 
-The expected version line is `1.32.0 1.26.4 1.13.1 2.34.2 20.0.0` in the order above. `requirements.txt` pins the direct dependencies. The resolved transitive packages can differ from the cached comparison environment. The successful browser session used port 8503. Use that port consistently in both commands and the browser URL if you want to reproduce that address.
+These commands reproduce the pinned recording preflight completed by the student on December 8. The earlier December 7 Chrome check used the revised workspace. The expected version line is `1.32.0 1.26.4 1.13.1 2.34.2 20.0.0` in the order above. `requirements.txt` pins the direct dependencies. The resolved transitive packages can differ from the cached comparison environment. The successful browser session used port 8503. Use that port consistently in both commands and the browser URL if you want to reproduce that address.
 
 In a second Terminal window, check the server and open the browser:
 
@@ -86,7 +111,7 @@ For Video 3, the first frame shows the live application while you deliver the di
 
 ### Repository and recording bookmarks
 
-Use the [nested review branch](https://github.com/olianaozbaki-ctrl/WMT-Ticker---Research/tree/capstone-import-review/Capstone%20Project) for the published repository and the local revised app for rehearsal. The local review clone tracks `1380c0b`, which includes Stage 6B/7/8A. When recording the final submission, show the exact final revision once it exists.
+Use the [pinned review revision `185a656`](https://github.com/olianaozbaki-ctrl/WMT-Ticker---Research/tree/185a656e537696254c1653d6d392b1dca717dad0/Capstone%20Project) for rehearsal. It includes the revised application, browser evidence and Stage 8B source check. When recording, identify the exact revision used and make any later documentation updates distinguishable.
 
 - [`b186b6c` nested import](https://github.com/olianaozbaki-ctrl/WMT-Ticker---Research/tree/b186b6cf55c6f5f0436375075a171676349dadee/Capstone%20Project) preserved the earlier implementation history. [`643620e` integration](https://github.com/olianaozbaki-ctrl/WMT-Ticker---Research/commit/643620e90bc350fdf31312551a9c963b00bd55fa) documents the corporate-to-portfolio link. Earlier implementation commits can display paths at repository root.
 - [`4edd9b3` Purdue component](https://github.com/olianaozbaki-ctrl/WMT-Ticker---Research/commit/4edd9b37eae360e6dcaa1c022ac718e80c8e6a3c) and [`4a1c794` actual review record and PyArrow pin](https://github.com/olianaozbaki-ctrl/WMT-Ticker---Research/commit/4a1c7943ed2f6ea8300eac421ec50877f882e4b0) support Videos 1 and 2.
@@ -114,7 +139,7 @@ Use [my December 7 source verification](docs/finding-3-source-verification.md) a
 
 | Rehearsal time | Show | Explain |
 |---|---|---|
-| 0:00–0:25 | Webcam, nested repo and revision | Opening disclosures and the October 5 retrospective case. |
+| 0:00–0:25 | Webcam, nested repo and revision | Opening disclosures and the October 5 retrospective case and the pinned clean-checkout evidence. |
 | 0:25–1:45 | **Committee decision**, README, environment steps, requirements file and frozen JSON | How a clean reviewer starts the system, what is pinned, and how to reproduce the visible baseline. Show the result of the byte comparison. [README](README.md) · [Frozen baseline](outputs/integrated_review.json) |
 | 1:45–3:15 | **Valuation basis**, historical holdings expander, corporate source | Trace `project1_fcff_v3.py` and `walmart_project1_v3_final_scenarios.py` through `scenario_input.py:build_scenario_input()` and `evidence.py:validate_holding()`. Show `config/corporate_finance.json` and `data/holdings/vt_wmt_2026-07-31.json`. Distinguish historical 7.00% from proposed 8.1675% WACC. |
 | 3:15–4:40 | **Portfolio stress comparison**, Meridian portfolio tab and source | Trace `phase2.py:run_phase2()` and `optimizer.py:minimum_volatility_grid()` into `integrated.py:run_integrated_application()` and `build_integrated_review()`. Explain pro-rata VT exposure and `VT weight × (1 + broad shock) × Walmart weight in VT × issuer shock`. Show `config/integrated_risk.json` and `export_review()` connecting the app download and CLI export. |
@@ -137,8 +162,8 @@ The test method is `IntegratedReviewTests.test_post_cutoff_or_unknown_holdings_a
 
 | Rehearsal time | Show | Explain |
 |---|---|---|
-| 0:00–0:45 | Live app on the **Committee decision** section, webcam visible | Opening disclosures, then **HOLD funded deployment** and **REVISE before decision-use approval**. Identify the user, the $100 million case and the October 5, 2026 historical cutoff. |
-| 0:45–2:10 | Headline metrics, **Portfolio stress comparison** and look-through expander | Model allocation **48% BIL / 52% VT**, **−13.0196%** combined stress, **$19,603** incremental issuer loss and **REVIEW_REQUIRED**. Show that the broad-only **−13%** crosses the provisional **−10%** paper trigger on its own. Walmart adds meaningful attribution and evidence dependency, with a small numerical effect. |
+| 0:00–0:45 | Live app on the **Committee decision** section, webcam visible | Opening disclosures, then **HOLD funded deployment** and **REVISE before decision-use approval**. Identify the committee, the $100 million case, seven-year horizon with annual rebalancing, rolling five-year after-cost objective, October 5 cutoff and paper-only ask. |
+| 0:45–2:10 | Headline metrics, **Portfolio stress comparison** and look-through expander | Model allocation **48% BIL / 52% VT**, **−13.0196%** combined stress, **$19,603** incremental issuer loss and **REVIEW_REQUIRED**. Show that the broad-only **−13%** crosses the provisional **−10%** paper trigger on its own. Walmart adds about 1.96 basis points of loss and affects evidence clearance. The broad shock drives the observed trigger, and the optimizer and fixed headline actions stay separate. |
 | 2:10–3:30 | **Valuation basis**, verified holdings expander and integrated limitations | Historical per-share downside/base/upside **$32.40 / $36.78 / $44.00**. Show the **$27.95** proposed-WACC base sensitivity and explain the conditional diagnostic. Point to the dated holdings and the age and scope limits. |
 | 3:30–5:00 | **Meridian portfolio and mandate**, annualized results, rule table and decision framework | Gross expected return **7.50%**, modeled net **7.45%**, volatility **7.82%**, and modeled hurdle **7.40%**. Explain single-transition cost treatment, sample sensitivity, and why actual holdings, costs, liquidity, issuer/derivative policy and the annual loss provision matter. |
 | 5:00–6:25 | Memo reversal conditions and actual AI-readiness record | Set distinct reversal requirements. For funding, require verified holdings, liquidity, costs, mandate interpretation and an approved bounded pilot. For system approval, require clean reproduction, approved scope and assumptions, and substantively resolved material findings. Keep `REVIEW_REQUIRED` distinct from the saved `BLOCKED_MATERIAL_FINDINGS`. The published Stage 5B results are optional visual support for decision robustness. |

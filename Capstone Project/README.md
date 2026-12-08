@@ -10,31 +10,19 @@ Walmart's V3 downside valuation supplies a hypothetical issuer shock applied to 
 
 ## Clean install and local launch
 
-The Capstone lives in the [`Capstone Project/` folder on the review branch](https://github.com/olianaozbaki-ctrl/WMT-Ticker---Research/tree/capstone-import-review/Capstone%20Project), inside the course repository. Reviewers should use the final branch or commit identified in the submission manifest. These instructions use the current review branch. Run them in ordinary Terminal from a directory where you can create a fresh checkout. The Capstone working directory is the nested folder containing `app.py`, not the outer course repository.
-
-```sh
-git clone --branch capstone-import-review https://github.com/olianaozbaki-ctrl/WMT-Ticker---Research.git fin439-capstone-review
-cd 'fin439-capstone-review/Capstone Project'
-python3.12 --version
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pip check
-PYTHONPATH=src .venv/bin/python -B -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.fileWatcherType poll
-```
-
-Open `http://127.0.0.1:8501`. Confirm the two recommendations, the model allocation, combined and incremental losses, and **REVIEW_REQUIRED** are visible in **Committee decision**. Then check these sections:
-
-- **Integrated stress:** Compare Walmart valuation bases, historical holding dates, combined and isolated losses, and limitations. Download the current integrated JSON and compare it with `outputs/integrated_review.json`.
-- **Meridian portfolio and mandate:** Review the portfolio, policy and evidence tables, charts, stress scenarios, and archived report downloads. Try the portfolio and scenario selectors.
-- **AI evidence review:** A fresh session awaits a validated review. It starts without credentials or a network request to Purdue. Use the saved genuine manual record to inspect the prior session and its dispositions.
+Use the [pinned clean-clone workflow](CAPSTONE_STAGE8A_REPORT.md#clean-installation-and-browser-launch) to install the five direct dependencies, compare the deterministic export, run the targeted failure test and open the three review areas. The application lives in the nested [`Capstone Project/` folder](https://github.com/olianaozbaki-ctrl/WMT-Ticker---Research/tree/185a656e537696254c1653d6d392b1dca717dad0/Capstone%20Project).
 
 On December 7, 2026, the student reported a fresh dependency install in ordinary macOS Terminal with no broken requirements and a successful Chrome launch at `http://127.0.0.1:8503`. The committee dashboard, valuation basis and portfolio stress comparison rendered. The browser download was independently compared with the frozen baseline and matched byte-for-byte. These are the confirmed browser observations. The automated control tests are documented separately. PyArrow **20.0.0** remains pinned. [Stage 8A report](CAPSTONE_STAGE8A_REPORT.md) · [Validation index](docs/VALIDATION_INDEX.md)
+
+On December 8, 2026, the student reported a successful fresh GitHub checkout at `185a656`, a clean virtual environment and `pip check`, a byte-identical CLI export with matching SHA-256, and a passing automated holdings-availability failure test. The student observed all three tabs, scenario filtering and the baseline JSON download in Chrome, and reported incognito GitHub access. These browser and access checks were student observations. [Stage 9B verification](CAPSTONE_STAGE8A_REPORT.md#stage-9b-fresh-checkout-verification)
 
 ## Committee and submission documents
 
 - [Decision memo](docs/decision-memo.md) covers both recommendations, the conditions to change them and the committee action requested.
 - [Launch-post draft](docs/launch-post.md) explains the system, results and validation for a general finance audience.
-- [Draft submission manifest](project-submission-manifest.csv) maps the written records, executed output and AI component to the nested GitHub paths. Final publication, grader access, videos and transcripts are pending. [Stage 7 report](CAPSTONE_STAGE7_REPORT.md)
+- [Draft submission manifest](project-submission-manifest.csv) maps the written records, executed output and AI component to the nested GitHub paths. The memo, launch draft and validation evidence are on the pinned review branch. Final submission access, videos and transcripts are pending. [Stage 7 report](CAPSTONE_STAGE7_REPORT.md)
+
+The Capstone-specific instructions exclude Edition A/B submissions and retain the locked prediction requirement. [Course architecture](https://raw.githubusercontent.com/CinderZhang/FIN43900-Fall2026/main/PROJECT-SUBMISSION-ARCHITECTURE.md)
 
 ## Executed outputs and evidence
 
@@ -58,7 +46,7 @@ The two hashes should be `ac6656fe0e3c5f648e0e06efcc4ba65eb9455c73a98bfe34cfd256
 
 ## Financial evidence and assumptions
 
-The baseline uses 59 monthly returns through September 30 and the Vanguard July 31 holding filed September 28. The historical Walmart valuation uses **7.00% WACC** and **2.50% terminal growth**. The **8.1675% proposed WACC** is a separate, unapproved discount-rate sensitivity. The **−25% equity shock**, **−10% paper-review trigger**, and **90-day holdings-age limit** are provisional modeling settings. Actual starting holdings, position-sized liquidity, execution costs, issuer and derivative treatment, and rolling after-cost return evidence remain unresolved. The case does not establish full mandate compliance or an independently verified fair value. [Financial design](docs/CAPSTONE_FINANCIAL_DESIGN.md) · [Corporate evidence](CAPSTONE_STAGE3B_REPORT.md)
+The baseline uses 59 monthly returns through September 30 and the Vanguard July 31 holding filed September 28. The historical Walmart valuation uses **7.00% WACC** and **2.50% terminal growth**. The **8.1675% proposed WACC** is a separate, unapproved discount-rate sensitivity. The **−25% equity shock**, **−10% paper-review trigger**, and **90-day holdings-age limit** are provisional modeling settings. Actual starting holdings, position-sized liquidity, execution costs, issuer and derivative treatment, and rolling after-cost return evidence remain unresolved. The case does not establish full mandate compliance or an independently verified fair value. [Input lineage and data-use terms](docs/material-input-lineage.md) · [Corporate evidence](CAPSTONE_STAGE3B_REPORT.md)
 
 ## Purdue GenAI
 
