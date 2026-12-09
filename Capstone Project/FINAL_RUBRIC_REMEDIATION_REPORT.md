@@ -32,3 +32,7 @@ The documentation is ready for a recording preflight. The application remains a 
 ## Stage 9B documentation transfer
 
 Stage 9B updated this report, the README, validation index and Stage 8A recording plan. The consolidated [Stage 9 transfer workflow](docs/STAGE9_REVIEW_TRANSFER.md) brings both stages into the existing review checkout for local review and commit.
+
+## Recording completion
+
+The student subsequently reported uploading all three unlisted recordings and publishing corrected English subtitles. The local transcripts and links are in the manifest. The [final readiness report](FINAL_SUBMISSION_READINESS_REPORT.md) supersedes the earlier recording checklist for submission status.

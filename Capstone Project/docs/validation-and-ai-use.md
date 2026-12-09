@@ -35,6 +35,10 @@ On December 7, 2026 the student reported a fresh macOS Terminal install with no 
 
 On December 7, 2026, I checked Purdue Finding 3 (`HOLDINGS`, `RISK`) against the SEC holdings report, filing index, derivative disclosures and Meridian Lab 13. I recalculated the common-stock exposure at 0.219255% of the modeled portfolio and compared it with the 8% issuer limit. I recorded `corrected_open` because the comparison leaves indirect exposure and the application of Meridian's rules to ETF holdings unresolved. ChatGPT guided the check and assisted with my assessment and write-up. The original Purdue response, saved dispositions and financial recommendations are preserved. [My source-verification record](finding-3-source-verification.md)
 
+## Historical adjusted-price data
+
+[Yahoo Finance](https://finance.yahoo.com/) supplied the USD historical adjusted closes for BIL, IEF, LQD and VT. The snapshot was retrieved November 17, 2026 and contains 61 aligned last-valid month-end prices from October 29, 2021 through October 30, 2026. The October 5 decision run excludes the October 30 close and computes 59 simple monthly returns through September 30, 2026. Provider adjustments account for applicable splits and distributions. The later retrieval does not establish the exact adjustment vintage available at the cutoff. Frozen data and results were retained for the Capstone audit. Redistribution permission remains unverified. [Source lineage and data-use terms](material-input-lineage.md)
+
 ## Locked Changed-Input Record
 
 ### Pre-Run Prediction

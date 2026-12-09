@@ -20,7 +20,15 @@ On December 8, 2026, the student reported a successful fresh GitHub checkout at 
 
 - [Decision memo](docs/decision-memo.md) covers both recommendations, the conditions to change them and the committee action requested.
 - [Launch-post draft](docs/launch-post.md) explains the system, results and validation for a general finance audience.
-- [Draft submission manifest](project-submission-manifest.csv) maps the written records, executed output and AI component to the nested GitHub paths. The memo, launch draft and validation evidence are on the pinned review branch. Final submission access, videos and transcripts are pending. [Stage 7 report](CAPSTONE_STAGE7_REPORT.md)
+- [Draft submission manifest](project-submission-manifest.csv) maps the written records, executed output and AI component to the nested GitHub paths. The memo, launch draft and validation evidence are on the pinned review branch. The three unlisted video links and unchanged local transcripts are listed below. Final publication and grader access checks are pending. [Stage 7 report](CAPSTONE_STAGE7_REPORT.md)
+
+| Recording | Transcript |
+|---|---|
+| [Video 1 · How You Built It with AI](https://youtu.be/2tQjvOSaEV4) | [Plain text](docs/transcript-video-1.txt) |
+| [Video 2 · Technical Overview](https://youtu.be/Vd_5QLY2AzA) | [Plain text](docs/transcript-video-2.txt) |
+| [Video 3 · Committee Presentation](https://youtu.be/ZnaUUqxXyHM) | [Plain text](docs/transcript-video-3.txt) |
+
+The student reports corrected English captions published on YouTube. See the [final submission readiness report](FINAL_SUBMISSION_READINESS_REPORT.md) for the remaining playback, timing, publication and Brightspace checks.
 
 The Capstone-specific instructions exclude Edition A/B submissions and retain the locked prediction requirement. [Course architecture](https://raw.githubusercontent.com/CinderZhang/FIN43900-Fall2026/main/PROJECT-SUBMISSION-ARCHITECTURE.md)
 
@@ -45,6 +53,8 @@ shasum -a 256 "$check_dir/baseline.json" outputs/integrated_review.json
 The two hashes should be `ac6656fe0e3c5f648e0e06efcc4ba65eb9455c73a98bfe34cfd256c27221b655`. This uses the default configuration. The changed case under `docs/evidence/stage5b/` is the preserved locked experiment.
 
 ## Financial evidence and assumptions
+
+[Yahoo Finance](https://finance.yahoo.com/) supplied the USD historical adjusted closes for BIL, IEF, LQD and VT. The snapshot was retrieved November 17, 2026 and contains 61 aligned last-valid month-end prices from October 29, 2021 through October 30, 2026. The October 5 decision run excludes the October 30 close and computes 59 simple monthly returns through September 30, 2026. Provider adjustments account for applicable splits and distributions. The later retrieval does not establish the exact adjustment vintage available at the cutoff. Redistribution permission remains unverified. [Material input lineage](docs/material-input-lineage.md)
 
 The baseline uses 59 monthly returns through September 30 and the Vanguard July 31 holding filed September 28. The historical Walmart valuation uses **7.00% WACC** and **2.50% terminal growth**. The **8.1675% proposed WACC** is a separate, unapproved discount-rate sensitivity. The **−25% equity shock**, **−10% paper-review trigger**, and **90-day holdings-age limit** are provisional modeling settings. Actual starting holdings, position-sized liquidity, execution costs, issuer and derivative treatment, and rolling after-cost return evidence remain unresolved. The case does not establish full mandate compliance or an independently verified fair value. [Input lineage and data-use terms](docs/material-input-lineage.md) · [Corporate evidence](CAPSTONE_STAGE3B_REPORT.md)
 
